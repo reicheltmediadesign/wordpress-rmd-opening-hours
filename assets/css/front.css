@@ -5,7 +5,7 @@
  * selectors, e.g. `.rmd-oh { --rmd-oh-today-bg: #fff3cd; }`.
  *
  * Elements:
- *   .rmd-oh                      wrapper (.rmd-oh--table | --list | --compact)
+ *   .rmd-oh                      wrapper (.rmd-oh--table | --table-compact | --list | --compact | --paragraphs)
  *   .rmd-oh__title               optional set name
  *   .rmd-oh__row                 one row (.is-today, .is-closed, .is-exception, .is-holiday, .is-period)
  *   .rmd-oh__day / __hours / __slot / __closed / __note
@@ -22,6 +22,7 @@
 .rmd-oh-notices {
 	--rmd-oh-gap: 0.25em 1em;
 	--rmd-oh-row-padding: 0.35em 0.75em;
+	--rmd-oh-row-padding-compact: 0.1em 0.4em;
 	--rmd-oh-border: 1px solid rgba(0, 0, 0, 0.1);
 	--rmd-oh-today-bg: rgba(0, 0, 0, 0.05);
 	--rmd-oh-today-weight: 700;
@@ -65,8 +66,19 @@
 	padding-right: 1.5em;
 }
 
-.rmd-oh--table .rmd-oh__slot {
+.rmd-oh--table .rmd-oh__slot,
+.rmd-oh--table-compact .rmd-oh__slot {
 	display: block;
+}
+
+/* Compact table layout: same markup as the table, narrow cell padding */
+.rmd-oh--table-compact .rmd-oh__table th,
+.rmd-oh--table-compact .rmd-oh__table td {
+	padding: var(--rmd-oh-row-padding-compact);
+}
+
+.rmd-oh--table-compact .rmd-oh__table .rmd-oh__day {
+	padding-right: 1em;
 }
 
 /* List layout */

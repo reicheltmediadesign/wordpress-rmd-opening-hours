@@ -8,6 +8,10 @@ import { SetSelect, TriStateControl } from '../shared/controls';
 const LAYOUTS = [
 	{ value: '', label: __( 'Set default', 'rmd-opening-hours' ) },
 	{ value: 'table', label: __( 'Table', 'rmd-opening-hours' ) },
+	{
+		value: 'table-compact',
+		label: __( 'Table (compact)', 'rmd-opening-hours' ),
+	},
 	{ value: 'list', label: __( 'List', 'rmd-opening-hours' ) },
 	{
 		value: 'compact',

@@ -5,6 +5,10 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Layout “Table (compact)”** (`layout="table-compact"`): the table with narrow cell padding, in the Display tab, the block and the shortcode. The padding can be changed via `--rmd-oh-row-padding-compact`.
+
 ## [0.1.7] – 2026-11-09
 
 ### Added
