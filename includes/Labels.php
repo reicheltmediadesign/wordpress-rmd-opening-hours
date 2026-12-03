@@ -93,10 +93,11 @@ final class Labels {
 	 */
 	public static function layouts(): array {
 		return [
-			'table'      => __( 'Table', 'rmd-opening-hours' ),
-			'list'       => __( 'List', 'rmd-opening-hours' ),
-			'compact'    => __( 'Compact (one line)', 'rmd-opening-hours' ),
-			'paragraphs' => __( 'Paragraphs (written out)', 'rmd-opening-hours' ),
+			'table'         => __( 'Table', 'rmd-opening-hours' ),
+			'table-compact' => __( 'Table (compact)', 'rmd-opening-hours' ),
+			'list'          => __( 'List', 'rmd-opening-hours' ),
+			'compact'       => __( 'Compact (one line)', 'rmd-opening-hours' ),
+			'paragraphs'    => __( 'Paragraphs (written out)', 'rmd-opening-hours' ),
 		];
 	}
 

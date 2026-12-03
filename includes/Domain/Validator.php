@@ -23,7 +23,7 @@ final class Validator {
 	public const MAX_URL           = 500;
 	public const MAX_LEAD_DAYS     = 365;
 
-	public const LAYOUTS     = [ 'table', 'list', 'compact', 'paragraphs' ];
+	public const LAYOUTS     = [ 'table', 'table-compact', 'list', 'compact', 'paragraphs' ];
 	public const TIME_STYLES = [ '24h', '24h-suffix', '24h-short', '12h' ];
 	public const DAY_NAMES   = [ 'auto', 'short', 'long' ];
 

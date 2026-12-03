@@ -50,7 +50,7 @@ Which hours apply on a given day: a **closed period** always wins, then a **publ
 
 | Block | Shows |
 | --- | --- |
-| Opening Hours | The hours of a set as table, list or compact line. Supports colors, typography and spacing from your theme. |
+| Opening Hours | The hours of a set as table (regular or compact with narrow cell padding), list, single line or paragraphs. Supports colors, typography and spacing from your theme. |
 | Opening Hours Notice | Announcements for upcoming and running periods, e.g. "Summer break (20 July – 2 August): closed". Empty when nothing is due. |
 | Open Now Status | "Open now · closes at 18:00" or "Closed now · opens tomorrow at 09:00", updated live. |
 
@@ -66,7 +66,7 @@ Which hours apply on a given day: a **closed period** always wins, then a **publ
 | Attribute | Values | Applies to |
 | --- | --- | --- |
 | `set` | Set slug or ID; empty = default set, `all` (notice only) = every set | all |
-| `layout` | `table`, `list`, `compact`, `paragraphs` | opening hours |
+| `layout` | `table`, `table-compact`, `list`, `compact`, `paragraphs` | opening hours |
 | `holidays` | `yes`, `no` – show the “Public holidays” row | opening hours |
 | `week` | `current` (with holidays and periods), `regular` | opening hours |
 | `group` | `yes`, `no` – merge consecutive days with equal hours (Mon–Fri) | opening hours |
@@ -109,7 +109,7 @@ All markup uses the `rmd-oh` prefix and a handful of CSS custom properties. Over
 }
 ```
 
-Useful classes: `.rmd-oh--table` / `--list` / `--compact`, `.rmd-oh__row.is-today`, `.is-closed`, `.is-exception` (holiday or period), `.rmd-oh__note`, `.rmd-oh-status.is-open` / `.is-closed`, `.rmd-oh-notice.is-running`. The full list is documented at the top of `assets/css/front.css`.
+Useful classes: `.rmd-oh--table` / `--table-compact` / `--list` / `--compact`, `.rmd-oh__row.is-today`, `.is-closed`, `.is-exception` (holiday or period), `.rmd-oh__note`, `.rmd-oh-status.is-open` / `.is-closed`, `.rmd-oh-notice.is-running`. The full list is documented at the top of `assets/css/front.css`.
 
 Notices are unstyled by default so they inherit your theme. Choose the block style **Box** (or add `class="is-style-box"` to the shortcode) for a highlighted box, or target the parts of the text: `.rmd-oh-notice__name`, `__start`, `__end`, `__hours`, `__note`, `__set`.
 
