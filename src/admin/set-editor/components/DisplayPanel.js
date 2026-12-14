@@ -1,7 +1,9 @@
 import { __ } from '@wordpress/i18n';
 import { SelectControl, ToggleControl } from '@wordpress/components';
 
-export default function DisplayPanel( { config, value, onChange } ) {
+import DisplayPreview from './DisplayPreview';
+
+export default function DisplayPanel( { config, data, value, onChange } ) {
 	const set = ( patch ) => onChange( { ...value, ...patch } );
 	const toOptions = ( map ) =>
 		Object.entries( map ).map( ( [ v, label ] ) => ( {
@@ -17,100 +19,153 @@ export default function DisplayPanel( { config, value, onChange } ) {
 					'rmd-opening-hours'
 				) }
 			</p>
-			<div className="rmd-oh-grid rmd-oh-grid--3">
-				<SelectControl
-					label={ __( 'Layout', 'rmd-opening-hours' ) }
-					value={ value.layout }
-					options={ toOptions( config.layouts ) }
-					onChange={ ( next ) => set( { layout: next } ) }
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-				/>
-				<SelectControl
-					label={ __( 'Time format', 'rmd-opening-hours' ) }
-					value={ value.time_style }
-					options={ toOptions( config.timeStyles ) }
-					onChange={ ( next ) => set( { time_style: next } ) }
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-				/>
-				<SelectControl
-					label={ __( 'Day names', 'rmd-opening-hours' ) }
-					value={ value.day_names }
-					options={ toOptions( config.dayNames ) }
-					onChange={ ( next ) => set( { day_names: next } ) }
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-				/>
-				<SelectControl
-					label={ __( 'Week shown', 'rmd-opening-hours' ) }
-					value={ value.week_mode }
-					options={ [
-						{
-							value: 'current',
-							label: __(
-								'Current week (with holidays and periods)',
-								'rmd-opening-hours'
-							),
-						},
-						{
-							value: 'regular',
-							label: __(
-								'Regular hours only',
-								'rmd-opening-hours'
-							),
-						},
-					] }
-					onChange={ ( next ) => set( { week_mode: next } ) }
-					__nextHasNoMarginBottom
-					__next40pxDefaultSize
-				/>
-			</div>
-			<div className="rmd-oh-grid rmd-oh-grid--3">
-				<ToggleControl
-					label={ __(
-						'Group days with equal hours (Mon–Fri)',
-						'rmd-opening-hours'
-					) }
-					checked={ !! value.group_days }
-					onChange={ ( next ) => set( { group_days: next } ) }
-					__nextHasNoMarginBottom
-				/>
-				<ToggleControl
-					label={ __(
-						'Also group equal days that are not adjacent (Mon, Wed)',
-						'rmd-opening-hours'
-					) }
-					checked={ !! value.group_days && !! value.group_equal }
-					disabled={ ! value.group_days }
-					onChange={ ( next ) => set( { group_equal: next } ) }
-					__nextHasNoMarginBottom
-				/>
-				<ToggleControl
-					label={ __( 'Highlight today', 'rmd-opening-hours' ) }
-					checked={ !! value.highlight_today }
-					onChange={ ( next ) => set( { highlight_today: next } ) }
-					__nextHasNoMarginBottom
-				/>
-				<ToggleControl
-					label={ __( 'Show notes', 'rmd-opening-hours' ) }
-					checked={ !! value.show_notes }
-					onChange={ ( next ) => set( { show_notes: next } ) }
-					__nextHasNoMarginBottom
-				/>
-				<ToggleControl
-					label={ __(
-						'Show a “Public holidays” row after Sunday',
-						'rmd-opening-hours'
-					) }
-					help={ __(
-						'Shows the rule for all holidays from the Holidays tab; hidden when holidays follow the regular hours.',
-						'rmd-opening-hours'
-					) }
-					checked={ !! value.show_holidays }
-					onChange={ ( next ) => set( { show_holidays: next } ) }
-					__nextHasNoMarginBottom
-				/>
+			<div className="rmd-oh-display__body">
+				<div className="rmd-oh-display__groups">
+					<fieldset className="rmd-oh-display__group">
+						<legend>
+							{ __( 'Structure', 'rmd-opening-hours' ) }
+						</legend>
+						<div className="rmd-oh-display__fields">
+							<SelectControl
+								label={ __( 'Layout', 'rmd-opening-hours' ) }
+								value={ value.layout }
+								options={ toOptions( config.layouts ) }
+								onChange={ ( next ) => set( { layout: next } ) }
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
+							<SelectControl
+								label={ __(
+									'Week shown',
+									'rmd-opening-hours'
+								) }
+								value={ value.week_mode }
+								options={ [
+									{
+										value: 'current',
+										label: __(
+											'Current week (with holidays and periods)',
+											'rmd-opening-hours'
+										),
+									},
+									{
+										value: 'regular',
+										label: __(
+											'Regular hours only',
+											'rmd-opening-hours'
+										),
+									},
+								] }
+								onChange={ ( next ) =>
+									set( { week_mode: next } )
+								}
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
+						</div>
+					</fieldset>
+					<fieldset className="rmd-oh-display__group">
+						<legend>{ __( 'Format', 'rmd-opening-hours' ) }</legend>
+						<div className="rmd-oh-display__fields">
+							<SelectControl
+								label={ __(
+									'Time format',
+									'rmd-opening-hours'
+								) }
+								value={ value.time_style }
+								options={ toOptions( config.timeStyles ) }
+								onChange={ ( next ) =>
+									set( { time_style: next } )
+								}
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
+							<SelectControl
+								label={ __( 'Day names', 'rmd-opening-hours' ) }
+								value={ value.day_names }
+								options={ toOptions( config.dayNames ) }
+								onChange={ ( next ) =>
+									set( { day_names: next } )
+								}
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
+						</div>
+					</fieldset>
+					<fieldset className="rmd-oh-display__group">
+						<legend>
+							{ __( 'Options', 'rmd-opening-hours' ) }
+						</legend>
+						<div className="rmd-oh-display__fields">
+							<ToggleControl
+								label={ __(
+									'Group days with equal hours (Mon–Fri)',
+									'rmd-opening-hours'
+								) }
+								checked={ !! value.group_days }
+								onChange={ ( next ) =>
+									set( { group_days: next } )
+								}
+								__nextHasNoMarginBottom
+							/>
+							<div className="rmd-oh-display__sub">
+								<ToggleControl
+									label={ __(
+										'Also group equal days that are not adjacent (Mon, Wed)',
+										'rmd-opening-hours'
+									) }
+									checked={
+										!! value.group_days &&
+										!! value.group_equal
+									}
+									disabled={ ! value.group_days }
+									onChange={ ( next ) =>
+										set( { group_equal: next } )
+									}
+									__nextHasNoMarginBottom
+								/>
+							</div>
+							<ToggleControl
+								label={ __(
+									'Highlight today',
+									'rmd-opening-hours'
+								) }
+								checked={ !! value.highlight_today }
+								onChange={ ( next ) =>
+									set( { highlight_today: next } )
+								}
+								__nextHasNoMarginBottom
+							/>
+							<ToggleControl
+								label={ __(
+									'Show notes',
+									'rmd-opening-hours'
+								) }
+								checked={ !! value.show_notes }
+								onChange={ ( next ) =>
+									set( { show_notes: next } )
+								}
+								__nextHasNoMarginBottom
+							/>
+							<ToggleControl
+								label={ __(
+									'Show a “Public holidays” row after Sunday',
+									'rmd-opening-hours'
+								) }
+								help={ __(
+									'Shows the rule for all holidays from the Holidays tab; hidden when holidays follow the regular hours.',
+									'rmd-opening-hours'
+								) }
+								checked={ !! value.show_holidays }
+								onChange={ ( next ) =>
+									set( { show_holidays: next } )
+								}
+								__nextHasNoMarginBottom
+							/>
+						</div>
+					</fieldset>
+				</div>
+				<DisplayPreview data={ data } />
 			</div>
 		</div>
 	);

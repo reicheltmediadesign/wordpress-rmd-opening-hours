@@ -26,7 +26,9 @@
 	},
 	"styles": [
 		{ "name": "plain", "label": "Plain", "isDefault": true },
-		{ "name": "box", "label": "Box" }
+		{ "name": "box", "label": "Box" },
+		{ "name": "accent", "label": "Accent" },
+		{ "name": "highlight", "label": "Highlight" }
 	],
 	"example": { "attributes": { "isPreview": true } },
 	"editorScript": "file:./index.js",

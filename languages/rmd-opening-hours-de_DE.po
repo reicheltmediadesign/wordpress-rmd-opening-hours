@@ -467,10 +467,6 @@ msgstr "Wird verwendet, wenn ein Block oder Shortcode kein Set angibt."
 msgid "No notice is scheduled right now. This block stays empty on the website until a period comes within its lead time."
 msgstr "Derzeit steht kein Hinweis an. Dieser Block bleibt auf der Website leer, bis ein Zeitraum in seine Vorlaufzeit kommt."
 
-#: src/blocks/shared/controls.js
-msgid "Opening hours (automatic)"
-msgstr "Öffnungszeiten (automatisch)"
-
 #: includes/Blocks.php:159
 msgid "No opening hours set found. Create one under Opening Hours in the admin menu, then select it in the block settings."
 msgstr "Kein Öffnungszeiten-Set gefunden. Legen Sie unter „Öffnungszeiten“ im Admin-Menü eines an und wählen Sie es dann in den Block-Einstellungen."
@@ -1054,6 +1050,34 @@ msgstr "Regel"
 msgid "Defaults for this set. Every block and shortcode can override them."
 msgstr "Voreinstellungen für dieses Set. Jeder Block und Shortcode kann sie überschreiben."
 
+#: build/admin/set-editor.js:4
+msgid "Preview"
+msgstr "Vorschau"
+
+#: build/admin/set-editor.js:4
+msgid "The preview could not be loaded."
+msgstr "Die Vorschau konnte nicht geladen werden."
+
+#: build/admin/set-editor.js:4
+msgid "Shows the current entries of all tabs, including unsaved changes. Colors and fonts follow your theme on the website."
+msgstr "Zeigt die aktuellen Eingaben aller Tabs, auch ungespeicherte Änderungen. Farben und Schriften richten sich auf der Website nach Ihrem Theme."
+
+#: includes/Rest/PreviewController.php:45
+msgid "The preview data is too large."
+msgstr "Die Vorschaudaten sind zu groß."
+
+#: includes/Rest/PreviewController.php:50
+msgid "The preview data is invalid."
+msgstr "Die Vorschaudaten sind ungültig."
+
+#: build/admin/set-editor.js:4
+msgid "Structure"
+msgstr "Aufbau"
+
+#: build/admin/set-editor.js:4
+msgid "Format"
+msgstr "Format"
+
 #: includes/Admin/HelpPage.php:236
 #: build/admin/set-editor.js:4
 #: build/blocks/opening-hours/index.js:1
@@ -1442,8 +1466,8 @@ msgid "The table shows the dates for the current and the next year so you can ch
 msgstr "Die Tabelle zeigt die Termine für das aktuelle und das nächste Jahr zur Kontrolle. Feiertage fließen in die Ansicht „aktuelle Woche“, in den Status und in die strukturierten Daten ein; sie erzeugen keine Hinweise."
 
 #: includes/Admin/HelpPage.php:233
-msgid "Defaults for how this set is shown. Every block and shortcode can override each option individually."
-msgstr "Voreinstellungen für die Anzeige dieses Sets. Jeder Block und Shortcode kann jede Option einzeln überschreiben."
+msgid "Defaults for how this set is shown. Every block and shortcode can override each option individually. The preview next to the options shows the result right away, including changes you have not saved yet."
+msgstr "Voreinstellungen für die Anzeige dieses Sets. Jeder Block und Shortcode kann jede Option einzeln überschreiben. Die Vorschau neben den Optionen zeigt das Ergebnis sofort, auch mit noch nicht gespeicherten Änderungen."
 
 #: includes/Admin/HelpPage.php:239
 msgid "<strong>Current week</strong> shows Monday to Sunday of this week with holidays and periods already applied, so a visitor sees what really applies. <strong>Regular hours only</strong> always shows the plain weekly schedule; combine it with the notice block to announce deviations."
@@ -1502,8 +1526,8 @@ msgid "Announcements for upcoming and running periods. Empty when nothing is due
 msgstr "Ankündigungen für bevorstehende und laufende Zeiträume. Leer, wenn nichts ansteht."
 
 #: includes/Admin/HelpPage.php:260
-msgid "Set (or all sets), lead time, dismissible, own text template."
-msgstr "Set (oder alle Sets), Vorlaufzeit, ausblendbar, eigene Textvorlage."
+msgid "Set (or all sets), lead time, dismissible, own text template. Appearance via the block styles Plain, Box, Accent and Highlight."
+msgstr "Set (oder alle Sets), Vorlaufzeit, ausblendbar, eigene Textvorlage. Darstellung über die Block-Stile Schlicht, Box, Akzent und Hervorgehoben."
 
 #: includes/Admin/HelpPage.php:261
 msgid "Open Now Status"
@@ -1782,6 +1806,16 @@ msgstr "Schlicht"
 msgctxt "block style label"
 msgid "Box"
 msgstr "Box"
+
+#: build/blocks/notice/block.json
+msgctxt "block style label"
+msgid "Accent"
+msgstr "Akzent"
+
+#: build/blocks/notice/block.json
+msgctxt "block style label"
+msgid "Highlight"
+msgstr "Hervorgehoben"
 
 #: includes/Admin/HelpPage.php:236
 msgid "<strong>Table</strong> – one row per day (group), best for sidebars and contact pages. <strong>Table (compact)</strong> – the same table with narrow cell padding, for tight spaces. <strong>List</strong> – definition list with the same content, useful when tables look heavy in your theme. <strong>Compact</strong> – everything in a single line, e.g. “Mon–Fri 9–18 h · Sat 9–12 h”, for footers. <strong>Paragraphs</strong> – written out with full day names in bold, one line per time slot and the note below, e.g. for contact pages."

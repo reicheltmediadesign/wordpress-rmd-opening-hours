@@ -13,7 +13,8 @@
  *   .rmd-oh-status               open-now indicator (.is-open | .is-closed), __dot, __text
  *   .rmd-oh-notices              notice container (.has-visible)
  *   .rmd-oh-notice               one notice (.rmd-oh-notice--closed | --daily | --weekly, .is-running); unstyled by default,
- *                                add the block style "Box" (.is-style-box on the container) for a highlighted box
+ *                                pick a block style on the container for a highlighted look: "Box" (.is-style-box),
+ *                                "Accent" (.is-style-accent, bar on the left) or "Highlight" (.is-style-highlight, gradient)
  *   .rmd-oh-notice__name / __start / __end / __hours / __note / __set   placeholder values inside the text
  */
 
@@ -37,6 +38,11 @@
 	--rmd-oh-notice-border: 1px solid #f0d78c;
 	--rmd-oh-notice-radius: 4px;
 	--rmd-oh-notice-padding: 0.75em 2.5em 0.75em 1em;
+	--rmd-oh-notice-accent: #f0a322;
+	--rmd-oh-notice-accent-width: 4px;
+	--rmd-oh-notice-accent-bg: #fffaeb;
+	--rmd-oh-notice-highlight-bg: linear-gradient(135deg, #ffe189 0%, #ffc670 100%);
+	--rmd-oh-notice-highlight-color: #3d2c00;
 }
 
 /* Table layout */
@@ -193,6 +199,23 @@
 	background: var(--rmd-oh-notice-bg);
 	color: var(--rmd-oh-notice-color);
 	border: var(--rmd-oh-notice-border);
+	border-radius: var(--rmd-oh-notice-radius);
+}
+
+/* "Accent" block style: colored bar on the left, very pale fill */
+.is-style-accent .rmd-oh-notice {
+	padding: var(--rmd-oh-notice-padding);
+	background: var(--rmd-oh-notice-accent-bg);
+	color: var(--rmd-oh-notice-highlight-color);
+	border-left: var(--rmd-oh-notice-accent-width) solid var(--rmd-oh-notice-accent);
+	border-radius: var(--rmd-oh-notice-radius);
+}
+
+/* "Highlight" block style: stronger gradient fill */
+.is-style-highlight .rmd-oh-notice {
+	padding: var(--rmd-oh-notice-padding);
+	background: var(--rmd-oh-notice-highlight-bg);
+	color: var(--rmd-oh-notice-highlight-color);
 	border-radius: var(--rmd-oh-notice-radius);
 }
 

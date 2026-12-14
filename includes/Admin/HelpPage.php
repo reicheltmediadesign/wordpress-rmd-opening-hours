@@ -230,7 +230,7 @@ final class HelpPage {
 
 	private static function section_display(): void {
 		self::heading( 'display', __( 'Display', 'rmd-opening-hours' ) );
-		self::p( __( 'Defaults for how this set is shown. Every block and shortcode can override each option individually.', 'rmd-opening-hours' ) );
+		self::p( __( 'Defaults for how this set is shown. Every block and shortcode can override each option individually. The preview next to the options shows the result right away, including changes you have not saved yet.', 'rmd-opening-hours' ) );
 		self::dl(
 			[
 				[ __( 'Layout', 'rmd-opening-hours' ), __( '<strong>Table</strong> – one row per day (group), best for sidebars and contact pages. <strong>Table (compact)</strong> – the same table with narrow cell padding, for tight spaces. <strong>List</strong> – definition list with the same content, useful when tables look heavy in your theme. <strong>Compact</strong> – everything in a single line, e.g. “Mon–Fri 9–18 h · Sat 9–12 h”, for footers. <strong>Paragraphs</strong> – written out with full day names in bold, one line per time slot and the note below, e.g. for contact pages.', 'rmd-opening-hours' ) ],
@@ -257,7 +257,7 @@ final class HelpPage {
 			[ __( 'Block', 'rmd-opening-hours' ), __( 'Shows', 'rmd-opening-hours' ), __( 'Options', 'rmd-opening-hours' ) ],
 			[
 				[ __( 'Opening Hours', 'rmd-opening-hours' ), __( 'The hours of a set.', 'rmd-opening-hours' ), __( 'Set, set name as heading, layout, week shown, time format, day names, grouping (also of days that are not adjacent), highlight today, notes. “Set default” uses the set’s display settings. The general remark of the set is always shown below the hours.', 'rmd-opening-hours' ) ],
-				[ __( 'Opening Hours Notice', 'rmd-opening-hours' ), __( 'Announcements for upcoming and running periods. Empty when nothing is due.', 'rmd-opening-hours' ), __( 'Set (or all sets), lead time, dismissible, own text template.', 'rmd-opening-hours' ) ],
+				[ __( 'Opening Hours Notice', 'rmd-opening-hours' ), __( 'Announcements for upcoming and running periods. Empty when nothing is due.', 'rmd-opening-hours' ), __( 'Set (or all sets), lead time, dismissible, own text template. Appearance via the block styles Plain, Box, Accent and Highlight.', 'rmd-opening-hours' ) ],
 				[ __( 'Open Now Status', 'rmd-opening-hours' ), __( '“Open now · closes at 18:00” or “Closed now · opens tomorrow at 09:00”, updated live in the visitor’s browser.', 'rmd-opening-hours' ), __( 'Set, show next opening/closing time.', 'rmd-opening-hours' ) ],
 			]
 		);

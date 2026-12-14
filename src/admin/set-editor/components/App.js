@@ -70,6 +70,7 @@ export default function App( { config, initial, onChange } ) {
 						return (
 							<DisplayPanel
 								config={ config }
+								data={ data }
 								value={ data.display }
 								onChange={ update( 'display' ) }
 							/>

@@ -109,6 +109,9 @@ final class SetMetaBox {
 			wp_enqueue_style( self::HANDLE, RMD_OH_URL . 'build/admin/set-editor.css', [ 'wp-components' ], $asset['version'] );
 		}
 
+		// The Display tab shows a live preview with the front-end markup.
+		wp_enqueue_style( Assets::FRONT_STYLE );
+
 		wp_add_inline_script( self::HANDLE, 'window.rmdOhEditorConfig = ' . wp_json_encode( self::config() ) . ';', 'before' );
 	}
 
