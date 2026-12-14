@@ -34,7 +34,7 @@ final class NoticeRenderer {
 		$today       = Clock::today();
 		$tz          = Clock::timezone();
 		$lead        = (int) ( $options['lead_days'] ?? 0 );
-		$lead        = $lead > 0 ? $lead : (int) Settings::get( 'lead_days', 7 );
+		$lead        = $lead > 0 ? $lead : (int) Settings::get( 'lead_days', 14 );
 		$horizon     = (int) Settings::get( 'notice_horizon_days', 30 );
 		$template    = trim( (string) ( $options['template'] ?? '' ) );
 		$template    = '' !== $template ? $template : (string) Settings::get( 'notice_template' );

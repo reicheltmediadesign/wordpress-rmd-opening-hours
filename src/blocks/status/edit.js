@@ -1,12 +1,12 @@
 import { __ } from '@wordpress/i18n';
-import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import { InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, ToggleControl } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 
-import { SetSelect } from '../shared/controls';
+import { SetSelect, usePreviewBlockProps } from '../shared/controls';
 
 export default function Edit( { attributes, setAttributes } ) {
-	const blockProps = useBlockProps( { className: 'rmd-oh-block-preview' } );
+	const blockProps = usePreviewBlockProps();
 
 	return (
 		<>

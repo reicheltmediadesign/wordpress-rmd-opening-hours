@@ -290,7 +290,7 @@ final class ValidatorTest extends TestCase {
 			[ 'settings.lead_days:out_of_range', 'settings.notice_horizon_days:invalid_number', 'settings.default_state:invalid_state' ],
 			$this->codes( $result )
 		);
-		self::assertSame( 7, $result['data']['lead_days'] );
+		self::assertSame( 14, $result['data']['lead_days'] );
 		self::assertSame( 30, $result['data']['notice_horizon_days'] );
 		self::assertSame( 'SN', $result['data']['default_state'] );
 		self::assertNotSame( '', $result['data']['notice_template'] );

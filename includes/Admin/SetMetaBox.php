@@ -152,7 +152,7 @@ final class SetMetaBox {
 				'note'    => Validator::MAX_NOTE,
 			],
 			'defaults'     => [
-				'leadDays' => (int) Settings::get( 'lead_days', 7 ),
+				'leadDays' => (int) Settings::get( 'lead_days', 14 ),
 				'display'  => Validator::display_defaults(),
 				'schema'   => Validator::schema_defaults(),
 			],

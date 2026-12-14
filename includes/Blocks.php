@@ -108,7 +108,8 @@ final class Blocks {
 			]
 		);
 
-		if ( ! empty( $attributes['isPreview'] ) && false === strpos( $html, 'rmd-oh-notice ' ) ) {
+		// Notices outside their lead time are rendered hidden; the editor needs a placeholder then, too.
+		if ( ! empty( $attributes['isPreview'] ) && 1 !== preg_match( '/<div class="rmd-oh-notice [^>]*(?<! hidden)>/', $html ) ) {
 			$html .= '<p class="rmd-oh-editor-hint">' . esc_html__( 'No notice is scheduled right now. This block stays empty on the website until a period comes within its lead time.', 'rmd-opening-hours' ) . '</p>';
 		}
 

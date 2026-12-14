@@ -233,7 +233,7 @@ final class HelpPage {
 		self::p( __( 'Defaults for how this set is shown. Every block and shortcode can override each option individually.', 'rmd-opening-hours' ) );
 		self::dl(
 			[
-				[ __( 'Layout', 'rmd-opening-hours' ), __( '<strong>Table</strong> – one row per day (group), best for sidebars and contact pages. <strong>List</strong> – definition list with the same content, useful when tables look heavy in your theme. <strong>Compact</strong> – everything in a single line, e.g. “Mon–Fri 9–18 h · Sat 9–12 h”, for footers. <strong>Paragraphs</strong> – written out with full day names in bold, one line per time slot and the note below, e.g. for contact pages.', 'rmd-opening-hours' ) ],
+				[ __( 'Layout', 'rmd-opening-hours' ), __( '<strong>Table</strong> – one row per day (group), best for sidebars and contact pages. <strong>Table (compact)</strong> – the same table with narrow cell padding, for tight spaces. <strong>List</strong> – definition list with the same content, useful when tables look heavy in your theme. <strong>Compact</strong> – everything in a single line, e.g. “Mon–Fri 9–18 h · Sat 9–12 h”, for footers. <strong>Paragraphs</strong> – written out with full day names in bold, one line per time slot and the note below, e.g. for contact pages.', 'rmd-opening-hours' ) ],
 				[ __( 'Time format', 'rmd-opening-hours' ), __( '24-hour (09:00–18:00), 24-hour with unit (08:00 – 12:00 h), short 24-hour (9–18 h, minutes only when needed) or 12-hour (9:00 am–6:00 pm).', 'rmd-opening-hours' ) ],
 				[ __( 'Day names', 'rmd-opening-hours' ), __( '<strong>Abbreviated</strong> (Mon–Fri) or <strong>full</strong> (Monday – Friday). <strong>By layout</strong> abbreviates everywhere except in the paragraphs layout.', 'rmd-opening-hours' ) ],
 				[ __( 'Week shown', 'rmd-opening-hours' ), __( '<strong>Current week</strong> shows Monday to Sunday of this week with holidays and periods already applied, so a visitor sees what really applies. <strong>Regular hours only</strong> always shows the plain weekly schedule; combine it with the notice block to announce deviations.', 'rmd-opening-hours' ) ],
@@ -275,7 +275,7 @@ final class HelpPage {
 			[ __( 'Attribute', 'rmd-opening-hours' ), __( 'Values', 'rmd-opening-hours' ), __( 'Shortcode', 'rmd-opening-hours' ) ],
 			[
 				[ '<code>set</code>', __( 'Slug or ID of the set. Empty = default set. <code>all</code> = every set (notice only).', 'rmd-opening-hours' ), __( 'all', 'rmd-opening-hours' ) ],
-				[ '<code>layout</code>', '<code>table</code>, <code>list</code>, <code>compact</code>', 'rmd_opening_hours' ],
+				[ '<code>layout</code>', '<code>table</code>, <code>table-compact</code>, <code>list</code>, <code>compact</code>', 'rmd_opening_hours' ],
 				[ '<code>week</code>', '<code>current</code>, <code>regular</code>', 'rmd_opening_hours' ],
 				[ '<code>group</code>', '<code>yes</code>, <code>no</code> – ' . __( 'merge consecutive days with equal hours', 'rmd-opening-hours' ), 'rmd_opening_hours' ],
 				[ '<code>group_equal</code>', '<code>yes</code>, <code>no</code> – ' . __( 'also merge equal days that are not adjacent (Mon, Wed)', 'rmd-opening-hours' ), 'rmd_opening_hours' ],

@@ -2,7 +2,7 @@
 /**
  * Shortcodes mirroring the three blocks.
  *
- * [rmd_opening_hours set="shop" layout="table|list|compact" group="yes|no" group_equal="yes|no" today="yes|no" notes="yes|no" time_style="24h|24h-short|12h" week="current|regular" holidays="yes|no" title="yes|no" class=""]
+ * [rmd_opening_hours set="shop" layout="table|table-compact|list|compact|paragraphs" group="yes|no" group_equal="yes|no" today="yes|no" notes="yes|no" time_style="24h|24h-short|12h" week="current|regular" holidays="yes|no" title="yes|no" class=""]
  * [rmd_opening_hours_notice set="shop|all" lead_days="7" template="" dismissible="yes|no" class=""]
  * [rmd_opening_hours_status set="shop" next="yes|no" class=""]
  *

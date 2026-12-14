@@ -2,8 +2,25 @@ import { __ } from '@wordpress/i18n';
 import { useEffect, useState } from '@wordpress/element';
 import { SelectControl, Spinner } from '@wordpress/components';
 import apiFetch from '@wordpress/api-fetch';
+import { useBlockProps } from '@wordpress/block-editor';
 
 let setsPromise = null;
+
+/**
+ * Block wrapper props for the editor preview. The label is drawn by
+ * editor.scss so plugin-generated content stands out from page content.
+ *
+ * @return {Object} Block props.
+ */
+export function usePreviewBlockProps() {
+	return useBlockProps( {
+		className: 'rmd-oh-block-preview',
+		'data-rmd-oh-label': __(
+			'Opening hours (automatic)',
+			'rmd-opening-hours'
+		),
+	} );
+}
 
 /**
  * Loads the list of sets once per editor session.

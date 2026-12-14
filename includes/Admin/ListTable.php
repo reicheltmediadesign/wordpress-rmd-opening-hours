@@ -61,7 +61,7 @@ final class ListTable {
 
 			case 'rmd_oh_next':
 				$today   = Clock::today();
-				$notices = NoticeSelector::select( $set, $today, (int) Settings::get( 'lead_days', 7 ), 365 );
+				$notices = NoticeSelector::select( $set, $today, (int) Settings::get( 'lead_days', 14 ), 365 );
 				if ( [] === $notices ) {
 					echo '<span aria-hidden="true">—</span>';
 					break;
