@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { useEffect, useMemo, useState } from '@wordpress/element';
 import { TabPanel, TextControl } from '@wordpress/components';
 
-import { normalizeSet } from '../model';
+import { isPastPeriod, normalizeSet } from '../model';
 import WeekEditor from './WeekEditor';
 import PeriodsEditor from './PeriodsEditor';
 import HolidaysEditor from './HolidaysEditor';
@@ -19,6 +19,17 @@ export default function App( { config, initial, onChange } ) {
 		onChange( data );
 	}, [ data, onChange ] );
 
+	// The tab counts running and planned periods only. Like the list itself it
+	// follows the saved state, so the number does not jump while typing dates.
+	const activeCount = useMemo( () => {
+		const past = new Set(
+			savedPeriods
+				.filter( ( p ) => isPastPeriod( p, config.today ) )
+				.map( ( p ) => p.uid )
+		);
+		return data.periods.filter( ( p ) => ! past.has( p.uid ) ).length;
+	}, [ data.periods, savedPeriods, config.today ] );
+
 	const update = ( key ) => ( value ) =>
 		setData( ( prev ) => ( { ...prev, [ key ]: value } ) );
 
@@ -31,8 +42,8 @@ export default function App( { config, initial, onChange } ) {
 			{
 				name: 'periods',
 				title:
-					data.periods.length > 0
-						? `${ __( 'Periods', 'rmd-opening-hours' ) } (${ data.periods.length })`
+					activeCount > 0
+						? `${ __( 'Periods', 'rmd-opening-hours' ) } (${ activeCount })`
 						: __( 'Periods', 'rmd-opening-hours' ),
 			},
 			{ name: 'holidays', title: __( 'Holidays', 'rmd-opening-hours' ) },
@@ -42,7 +53,7 @@ export default function App( { config, initial, onChange } ) {
 				title: __( 'Structured data', 'rmd-opening-hours' ),
 			},
 		],
-		[ data.periods.length ]
+		[ activeCount ]
 	);
 
 	return (

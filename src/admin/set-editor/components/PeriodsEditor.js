@@ -3,6 +3,7 @@ import { useMemo, useState } from '@wordpress/element';
 import {
 	Button,
 	CheckboxControl,
+	Icon,
 	Notice,
 	SelectControl,
 	TextControl,
@@ -10,7 +11,7 @@ import {
 } from '@wordpress/components';
 import { chevronDown, chevronUp, plus, trash } from '@wordpress/icons';
 
-import { isValidDate, newPeriod, periodStatus } from '../model';
+import { isPastPeriod, isValidDate, newPeriod, periodStatus } from '../model';
 import DayEditor from './DayEditor';
 import WeekEditor from './WeekEditor';
 import Preview from './Preview';
@@ -414,8 +415,7 @@ export default function PeriodsEditor( {
 	// Order, past filter and errors follow the saved state; periods added
 	// since then stay at the end in the order they were added.
 	const saved = useMemo( () => {
-		const isPast = ( p ) =>
-			! dateErrorFor( p ) && periodStatus( p, config.today ) === 'past';
+		const isPast = ( p ) => isPastPeriod( p, config.today );
 		const order = [ ...savedPeriods ]
 			.sort( ( a, b ) => {
 				if ( isPast( a ) !== isPast( b ) ) {
@@ -442,17 +442,25 @@ export default function PeriodsEditor( {
 		return index === -1 ? saved.order.length + periods.indexOf( p ) : index;
 	};
 	const sorted = [ ...periods ].sort( ( a, b ) => rank( a ) - rank( b ) );
-	const visible = showPast
-		? sorted
-		: sorted.filter( ( p ) => ! saved.past.has( p.uid ) );
-	const pastCount =
-		sorted.length -
-		sorted.filter( ( p ) => ! saved.past.has( p.uid ) ).length;
+	const visible = sorted.filter( ( p ) => ! saved.past.has( p.uid ) );
+	const past = sorted.filter( ( p ) => saved.past.has( p.uid ) );
 
 	const replace = ( uid, next ) =>
 		onChange( periods.map( ( p ) => ( p.uid === uid ? next : p ) ) );
 	const remove = ( uid ) =>
 		onChange( periods.filter( ( p ) => p.uid !== uid ) );
+
+	const row = ( period ) => (
+		<PeriodRow
+			key={ period.uid }
+			config={ config }
+			period={ period }
+			display={ display }
+			savedInvalid={ saved.invalid.has( period.uid ) }
+			onChange={ ( next ) => replace( period.uid, next ) }
+			onRemove={ () => remove( period.uid ) }
+		/>
+	);
 
 	return (
 		<div className="rmd-oh-periods">
@@ -469,17 +477,7 @@ export default function PeriodsEditor( {
 				</p>
 			) }
 
-			{ visible.map( ( period ) => (
-				<PeriodRow
-					key={ period.uid }
-					config={ config }
-					period={ period }
-					display={ display }
-					savedInvalid={ saved.invalid.has( period.uid ) }
-					onChange={ ( next ) => replace( period.uid, next ) }
-					onRemove={ () => remove( period.uid ) }
-				/>
-			) ) }
+			{ visible.map( row ) }
 
 			<div className="rmd-oh-periods__actions">
 				{ periods.length < config.limits.periods && (
@@ -496,24 +494,32 @@ export default function PeriodsEditor( {
 						{ __( 'Add period', 'rmd-opening-hours' ) }
 					</Button>
 				) }
-				{ pastCount > 0 && (
-					<Button
-						variant="link"
-						onClick={ () => setShowPast( ! showPast ) }
-					>
-						{ showPast
-							? __( 'Hide past periods', 'rmd-opening-hours' )
-							: sprintf(
-									/* translators: %d: number of past periods */
-									__(
-										'Show %d past periods',
-										'rmd-opening-hours'
-									),
-									pastCount
-								) }
-					</Button>
-				) }
 			</div>
+
+			{ past.length > 0 && (
+				<div className={ `rmd-oh-past${ showPast ? ' is-open' : '' }` }>
+					<button
+						type="button"
+						className="rmd-oh-past__toggle"
+						onClick={ () => setShowPast( ! showPast ) }
+						aria-expanded={ showPast }
+					>
+						<span>
+							{ sprintf(
+								/* translators: %d: number of past periods */
+								__( 'Past periods (%d)', 'rmd-opening-hours' ),
+								past.length
+							) }
+						</span>
+						<Icon icon={ showPast ? chevronUp : chevronDown } />
+					</button>
+					{ showPast && (
+						<div className="rmd-oh-past__body">
+							{ past.map( row ) }
+						</div>
+					) }
+				</div>
+			) }
 		</div>
 	);
 }

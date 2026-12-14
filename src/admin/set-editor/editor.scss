@@ -270,6 +270,39 @@
 		margin-top: 12px;
 	}
 
+	/* Past periods: collapsed box below the list */
+	.rmd-oh-past {
+		margin-top: 20px;
+		border: 1px solid #c3c4c7;
+		background: #fff;
+	}
+
+	.rmd-oh-past__toggle {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		padding: 8px 12px;
+		border: 0;
+		background: transparent;
+		color: #1d2327;
+		font: inherit;
+		font-size: 14px;
+		font-weight: 600;
+		text-align: left;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid var( --wp-admin-theme-color, #2271b1 );
+			outline-offset: -2px;
+		}
+	}
+
+	.rmd-oh-past__body {
+		padding: 12px 12px 4px;
+		border-top: 1px solid #c3c4c7;
+	}
+
 	.rmd-oh-empty {
 		padding: 16px;
 		border: 1px dashed #c3c4c7;

@@ -164,6 +164,24 @@ export function isValidDate( value ) {
 	);
 }
 
+/**
+ * Whether a period is over. Periods with unusable dates are never past: they
+ * stay in the main list so they can be corrected.
+ *
+ * @param {Object} period
+ * @param {string} today  Y-m-d.
+ * @return {boolean} True for finished, non-recurring periods.
+ */
+export function isPastPeriod( period, today ) {
+	if ( ! isValidDate( period.start ) || ! isValidDate( period.end ) ) {
+		return false;
+	}
+	if ( period.recurring || period.end < period.start ) {
+		return false;
+	}
+	return period.end < today;
+}
+
 export function periodStatus( period, today ) {
 	if ( period.recurring ) {
 		return 'recurring';
