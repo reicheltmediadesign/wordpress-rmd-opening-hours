@@ -3,6 +3,13 @@
 All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- **Past periods in a collapsed box**: the set editor lists past periods in a collapsed box below the list instead of behind a link.
+- The number on the “Periods” tab counts running and planned periods only.
+
 ## [0.1.12] – 2026-12-14
 
 ### Added
