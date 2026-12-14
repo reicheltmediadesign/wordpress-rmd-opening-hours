@@ -3,6 +3,19 @@
 All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **Notice styles “Accent” and “Highlight”**: two more block styles for the notice block next to “Plain” (default) and “Box”. “Accent” (`is-style-accent`) has a colored bar on the left and a very pale fill, “Highlight” (`is-style-highlight`) a warm yellow-to-orange gradient. For the shortcode use `class="is-style-accent"`. Colors via `--rmd-oh-notice-accent`, `--rmd-oh-notice-accent-width`, `--rmd-oh-notice-accent-bg`, `--rmd-oh-notice-highlight-bg` and `--rmd-oh-notice-highlight-color`.
+
+- **Live preview in the Display tab**: the set editor shows the opening hours as the website would, including unsaved changes, and updates while you change layout and options.
+
+### Changed
+
+- **Display tab tidied up**: the options are grouped into “Structure”, “Format” and “Options” instead of one long row of dropdowns and switches.
+- The editor label on the blocks reads “Opening hours” instead of “Opening hours (automatic)”.
+
 ## [0.1.8] – 2026-12-14
 
 ### Added

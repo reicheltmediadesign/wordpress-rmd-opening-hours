@@ -15,10 +15,7 @@ let setsPromise = null;
 export function usePreviewBlockProps() {
 	return useBlockProps( {
 		className: 'rmd-oh-block-preview',
-		'data-rmd-oh-label': __(
-			'Opening hours (automatic)',
-			'rmd-opening-hours'
-		),
+		'data-rmd-oh-label': __( 'Opening hours', 'rmd-opening-hours' ),
 	} );
 }
 

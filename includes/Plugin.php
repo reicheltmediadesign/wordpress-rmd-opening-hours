@@ -30,6 +30,7 @@ final class Plugin {
 		Shortcodes::init();
 		Rest\SetsController::init();
 		Rest\StatusController::init();
+		Rest\PreviewController::init();
 		StructuredData::init();
 		Cache::init();
 		Updater::init();
