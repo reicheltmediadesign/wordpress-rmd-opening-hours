@@ -67,6 +67,7 @@ export function newPeriod( today ) {
 		lead_days: null,
 		ignore_holidays: false,
 		notice_style: '',
+		notice_hours: true,
 	};
 }
 

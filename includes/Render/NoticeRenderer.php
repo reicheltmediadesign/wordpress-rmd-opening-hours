@@ -147,7 +147,7 @@ final class NoticeRenderer {
 			'start' => $formatter->date( $notice['start'] ),
 			'end'   => $formatter->date( $notice['end'] ),
 			'note'  => $period->note,
-			'hours' => self::hours_summary( $set, $period, $notice['start'], $formatter ),
+			'hours' => $period->notice_hours ? self::hours_summary( $set, $period, $notice['start'], $formatter ) : '',
 			'set'   => $set->title,
 		];
 
@@ -161,7 +161,14 @@ final class NoticeRenderer {
 
 		$text = strtr( $template, $replacements );
 		$text = (string) preg_replace( '/\(\s*\)/', '', $text ); // Empty brackets from unused placeholders.
-		return trim( (string) preg_replace( '/[ \t]{2,}/', ' ', $text ) );
+		$text = trim( (string) preg_replace( '/[ \t]{2,}/', ' ', $text ) );
+
+		// A separator left dangling at the end by an empty placeholder ("…: ").
+		if ( in_array( '', $values, true ) ) {
+			$text = (string) preg_replace( '/\s*[:;,–—-]$/u', '', $text );
+		}
+
+		return $text;
 	}
 
 	private static function hours_summary( SetData $set, Period $period, string $start, Formatter $formatter ): string {

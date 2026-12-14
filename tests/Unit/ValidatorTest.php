@@ -148,6 +148,7 @@ final class ValidatorTest extends TestCase {
 					'end'          => '2026-08-10',
 					'mode'         => 'closed',
 					'notice_style' => 'accent',
+					'notice_hours' => false,
 				],
 				[
 					'uid'       => 'not-a-uuid',
@@ -193,6 +194,8 @@ final class ValidatorTest extends TestCase {
 		self::assertSame( 'accent', $result['data'][2]['notice_style'] );
 		self::assertSame( '', $result['data'][1]['notice_style'], 'Unknown styles fall back to the block setting.' );
 		self::assertSame( '', $result['data'][0]['notice_style'] );
+		self::assertFalse( $result['data'][2]['notice_hours'] );
+		self::assertTrue( $result['data'][1]['notice_hours'], 'Hours are shown in the notice by default.' );
 		self::assertMatchesRegularExpression( '/^[0-9a-f-]{36}$/', $result['data'][2]['uid'] );
 		self::assertCount( 4, array_unique( array_column( $result['data'], 'uid' ) ), 'Duplicate uids are replaced.' );
 	}

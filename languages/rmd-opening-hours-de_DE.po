@@ -1120,6 +1120,19 @@ msgid "Enter valid dates to see the preview."
 msgstr "Geben Sie gültige Daten ein, um die Vorschau zu sehen."
 
 #: build/admin/set-editor.js:4
+#: includes/Admin/HelpPage.php:208
+msgid "Show the hours in the notice"
+msgstr "Öffnungszeiten im Hinweis anzeigen"
+
+#: build/admin/set-editor.js:4
+msgid "Turn off when the name already says it, e.g. “Closed over Christmas”."
+msgstr "Ausschalten, wenn der Name es schon sagt, z. B. „Über Weihnachten geschlossen“."
+
+#: includes/Admin/HelpPage.php:208
+msgid "Whether the notice ends with the hours of the period (“closed” or the times, placeholder {hours}). Turn it off when the name already says it, e.g. “Closed over Christmas”; the notice then ends after the dates."
+msgstr "Ob der Hinweis mit den Öffnungszeiten des Zeitraums endet („geschlossen“ oder die Zeiten, Platzhalter {hours}). Schalten Sie das aus, wenn der Name es schon sagt, z. B. „Über Weihnachten geschlossen“; der Hinweis endet dann nach dem Datum."
+
+#: build/admin/set-editor.js:4
 msgid "Structure"
 msgstr "Aufbau"
 
