@@ -4,7 +4,7 @@ Tags: opening hours, business hours, holidays, block, shortcode
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,12 @@ RMD Opening Hours lets site owners maintain their own opening hours without touc
 Yes. Upcoming notices are embedded (hidden) in the page with their exact display window and revealed by a small script at the right time. Known page caches are also purged when hours are saved and once a day.
 
 == Changelog ==
+
+= 0.1.8 =
+* New: layout "Table (compact)" with narrow cell padding, in the display tab, the block and the shortcode (layout="table-compact").
+* Changed: all three blocks are marked in the block editor (dashed outline and label), so generated content can be told apart from page content.
+* Changed: the default lead time for notices is 14 days instead of 7; saved settings keep their value.
+* Fixed: the notice block shows its placeholder in the editor when a period is scheduled but not yet within its lead time.
 
 = 0.1.7 =
 * New: option to group equal days that are not adjacent ("Mon, Wed"), in the display tab, the block and the shortcode (attribute group_equal).
