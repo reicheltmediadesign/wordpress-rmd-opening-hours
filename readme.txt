@@ -4,7 +4,7 @@ Tags: opening hours, business hours, holidays, block, shortcode
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.8
+Stable tag: 0.1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,12 @@ RMD Opening Hours lets site owners maintain their own opening hours without touc
 Yes. Upcoming notices are embedded (hidden) in the page with their exact display window and revealed by a small script at the right time. Known page caches are also purged when hours are saved and once a day.
 
 == Changelog ==
+
+= 0.1.9 =
+* New: notice block styles "Accent" (bar on the left, very pale fill) and "Highlight" (yellow-to-orange gradient), next to "Plain" and "Box".
+* New: live preview in the Display tab of the set editor, including unsaved changes.
+* Changed: Display tab grouped into Structure, Format and Options.
+* Changed: the editor label on the blocks reads "Opening hours".
 
 = 0.1.8 =
 * New: layout "Table (compact)" with narrow cell padding, in the display tab, the block and the shortcode (layout="table-compact").
