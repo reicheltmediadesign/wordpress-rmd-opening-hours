@@ -1,4 +1,30 @@
+// Loaded for all three blocks: marks plugin-generated content in the editor.
 .rmd-oh-block-preview {
+	position: relative;
+	outline: 1px dashed var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 4px;
+
+	&::before {
+		content: attr(data-rmd-oh-label);
+		position: absolute;
+		top: -4px;
+		right: 8px;
+		z-index: 1;
+		transform: translateY(-50%);
+		padding: 2px 6px;
+		border-radius: 2px;
+		background: var(--wp-admin-theme-color, #3858e9);
+		color: #fff;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+		font-size: 10px;
+		font-style: normal;
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: 0;
+		text-transform: none;
+		white-space: nowrap;
+		pointer-events: none;
+	}
 
 	.rmd-oh-editor-hint {
 		margin: 0;

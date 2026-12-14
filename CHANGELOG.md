@@ -9,6 +9,15 @@ All notable changes to this plugin are documented here. The format follows
 
 - **Layout “Table (compact)”** (`layout="table-compact"`): the table with narrow cell padding, in the Display tab, the block and the shortcode. The padding can be changed via `--rmd-oh-row-padding-compact`.
 
+### Changed
+
+- **Blocks stand out in the editor**: all three blocks get a dashed outline and the label “Opening hours (automatic)” in the block editor, so generated content can be told apart from page content. Nothing changes on the website.
+- The default lead time for notices is 14 days instead of 7. Sites with saved settings keep their value.
+
+### Fixed
+
+- The notice block looked empty in the editor when a period was scheduled but not yet within its lead time. It now shows the placeholder in that case, too.
+
 ## [0.1.7] – 2026-11-09
 
 ### Added

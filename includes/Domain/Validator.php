@@ -168,7 +168,7 @@ final class Validator {
 		return [
 			'version'             => '',
 			'default_set'         => 0,
-			'lead_days'           => 7,
+			'lead_days'           => 14,
 			'notice_template'     => '<strong>{name}</strong> ({start} – {end}): {hours} {note}',
 			'notice_dismissible'  => false,
 			'notice_horizon_days' => 30,

@@ -1,9 +1,13 @@
 import { __ } from '@wordpress/i18n';
-import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import { InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 
-import { SetSelect, TriStateControl } from '../shared/controls';
+import {
+	SetSelect,
+	TriStateControl,
+	usePreviewBlockProps,
+} from '../shared/controls';
 
 const LAYOUTS = [
 	{ value: '', label: __( 'Set default', 'rmd-opening-hours' ) },
@@ -66,7 +70,7 @@ const WEEK_MODES = [
 ];
 
 export default function Edit( { attributes, setAttributes } ) {
-	const blockProps = useBlockProps( { className: 'rmd-oh-block-preview' } );
+	const blockProps = usePreviewBlockProps();
 
 	return (
 		<>

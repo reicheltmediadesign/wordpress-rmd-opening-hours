@@ -467,6 +467,10 @@ msgstr "Wird verwendet, wenn ein Block oder Shortcode kein Set angibt."
 msgid "No notice is scheduled right now. This block stays empty on the website until a period comes within its lead time."
 msgstr "Derzeit steht kein Hinweis an. Dieser Block bleibt auf der Website leer, bis ein Zeitraum in seine Vorlaufzeit kommt."
 
+#: src/blocks/shared/controls.js
+msgid "Opening hours (automatic)"
+msgstr "Öffnungszeiten (automatisch)"
+
 #: includes/Blocks.php:159
 msgid "No opening hours set found. Create one under Opening Hours in the admin menu, then select it in the block settings."
 msgstr "Kein Öffnungszeiten-Set gefunden. Legen Sie unter „Öffnungszeiten“ im Admin-Menü eines an und wählen Sie es dann in den Block-Einstellungen."
