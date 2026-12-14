@@ -29,7 +29,14 @@ fi
 
 "$wp_bin" i18n make-mo languages
 "$wp_bin" i18n make-php languages
-"$wp_bin" i18n make-json languages --no-purge --pretty-print
+
+# WP-CLI 2.x strips the JS strings from the PO files unless told not to;
+# WP-CLI 3 dropped that behaviour and rejects the flag.
+json_args=( --pretty-print )
+if "$wp_bin" help i18n make-json 2>/dev/null | grep -q -- '--purge'; then
+	json_args+=( --no-purge )
+fi
+"$wp_bin" i18n make-json languages "${json_args[@]}"
 
 echo "Translation files updated."
 ls -1 languages
