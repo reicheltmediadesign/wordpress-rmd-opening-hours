@@ -353,6 +353,21 @@ function PeriodRow( {
 									__nextHasNoMarginBottom
 									__next40pxDefaultSize
 								/>
+								<ToggleControl
+									label={ __(
+										'Show the hours in the notice',
+										'rmd-opening-hours'
+									) }
+									help={ __(
+										'Turn off when the name already says it, e.g. “Closed over Christmas”.',
+										'rmd-opening-hours'
+									) }
+									checked={ period.notice_hours !== false }
+									onChange={ ( value ) =>
+										set( { notice_hours: value } )
+									}
+									__nextHasNoMarginBottom
+								/>
 								<TextControl
 									label={ __( 'Note', 'rmd-opening-hours' ) }
 									help={ __(

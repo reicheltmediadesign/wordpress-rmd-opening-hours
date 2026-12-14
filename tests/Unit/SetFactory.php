@@ -78,6 +78,7 @@ final class SetFactory {
 				'lead_days'       => null,
 				'ignore_holidays' => false,
 			'notice_style'    => '',
+			'notice_hours'    => true,
 			],
 			$overrides
 		);

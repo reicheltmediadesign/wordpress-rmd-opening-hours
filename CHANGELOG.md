@@ -3,6 +3,12 @@
 All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **“Show the hours in the notice” per period**: turn it off when the name of a period already says it (e.g. “Closed over Christmas”), so the notice no longer ends with “closed” or the times. The separator before the hours (“:”) is dropped as well.
+
 ## [0.1.11] – 2026-12-14
 
 ### Added

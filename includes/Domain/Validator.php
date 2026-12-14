@@ -434,6 +434,7 @@ final class Validator {
 			'lead_days'       => $lead_days,
 			'ignore_holidays' => $this->bool( $raw['ignore_holidays'] ?? false ),
 			'notice_style'    => $notice_style,
+			'notice_hours'    => $this->bool( $raw['notice_hours'] ?? true ),
 		];
 	}
 
