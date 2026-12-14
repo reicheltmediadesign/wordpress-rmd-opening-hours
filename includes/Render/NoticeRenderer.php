@@ -19,6 +19,7 @@ use RMD\OpeningHours\Domain\NoticeSelector;
 use RMD\OpeningHours\Domain\Period;
 use RMD\OpeningHours\Domain\Schedule;
 use RMD\OpeningHours\Domain\SetData;
+use RMD\OpeningHours\Domain\Validator;
 use RMD\OpeningHours\Repository\SetRepository;
 use RMD\OpeningHours\Settings;
 
@@ -85,6 +86,9 @@ final class NoticeRenderer {
 		$classes = [ 'rmd-oh-notice', 'rmd-oh-notice--' . $notice['period']->mode ];
 		if ( $notice['start'] <= $today ) {
 			$classes[] = 'is-running';
+		}
+		if ( in_array( $notice['period']->notice_style, Validator::NOTICE_STYLES, true ) ) {
+			$classes[] = 'rmd-oh-notice--style-' . $notice['period']->notice_style;
 		}
 
 		$html  = sprintf(

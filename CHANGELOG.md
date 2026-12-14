@@ -3,6 +3,12 @@
 All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **Notice style per period**: each period in the set editor has a “Notice style” option (Plain, Box, Accent, Highlight). “As set in the block” keeps the style of the notice block or shortcode; any other choice overrides it for that period, e.g. to make a closure stand out. Such notices carry the class `rmd-oh-notice--style-<name>`.
+
 ## [0.1.9] – 2026-12-14
 
 ### Added

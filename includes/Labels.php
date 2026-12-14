@@ -104,6 +104,18 @@ final class Labels {
 	/**
 	 * @return array<string, string>
 	 */
+	public static function notice_styles(): array {
+		return [
+			'plain'     => __( 'Plain', 'rmd-opening-hours' ),
+			'box'       => __( 'Box', 'rmd-opening-hours' ),
+			'accent'    => __( 'Accent', 'rmd-opening-hours' ),
+			'highlight' => __( 'Highlight', 'rmd-opening-hours' ),
+		];
+	}
+
+	/**
+	 * @return array<string, string>
+	 */
 	public static function time_styles(): array {
 		return [
 			'24h'        => __( '24-hour (09:00–18:00)', 'rmd-opening-hours' ),

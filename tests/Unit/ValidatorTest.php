@@ -143,10 +143,11 @@ final class ValidatorTest extends TestCase {
 		$result = $validator->normalize_periods(
 			[
 				[
-					'name'  => 'Later',
-					'start' => '2026-08-01',
-					'end'   => '2026-08-10',
-					'mode'  => 'closed',
+					'name'         => 'Later',
+					'start'        => '2026-08-01',
+					'end'          => '2026-08-10',
+					'mode'         => 'closed',
+					'notice_style' => 'accent',
 				],
 				[
 					'uid'       => 'not-a-uuid',
@@ -155,6 +156,7 @@ final class ValidatorTest extends TestCase {
 					'end'       => '2026-07-05',
 					'mode'      => 'daily',
 					'lead_days' => '3',
+					'notice_style' => 'neon',
 					'day'       => [
 						'mode'  => 'open',
 						'slots' => [
@@ -188,6 +190,9 @@ final class ValidatorTest extends TestCase {
 		self::assertSame( '2026-09-01', $result['data'][3]['end'] );
 		self::assertSame( 3, $result['data'][1]['lead_days'] );
 		self::assertNull( $result['data'][2]['lead_days'] );
+		self::assertSame( 'accent', $result['data'][2]['notice_style'] );
+		self::assertSame( '', $result['data'][1]['notice_style'], 'Unknown styles fall back to the block setting.' );
+		self::assertSame( '', $result['data'][0]['notice_style'] );
 		self::assertMatchesRegularExpression( '/^[0-9a-f-]{36}$/', $result['data'][2]['uid'] );
 		self::assertCount( 4, array_unique( array_column( $result['data'], 'uid' ) ), 'Duplicate uids are replaced.' );
 	}
