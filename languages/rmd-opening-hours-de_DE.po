@@ -1104,6 +1104,22 @@ msgid "Highlight"
 msgstr "Hervorgehoben"
 
 #: build/admin/set-editor.js:4
+msgid "Period"
+msgstr "Zeitraum"
+
+#: build/admin/set-editor.js:4
+msgid "Hours"
+msgstr "Öffnungszeiten"
+
+#: build/admin/set-editor.js:4
+msgid "Shows the notice for this period, including unsaved changes. Without a style of its own it is shown plain here; on the website the style of the notice block applies."
+msgstr "Zeigt den Hinweis für diesen Zeitraum, auch mit ungespeicherten Änderungen. Ohne eigene Darstellung erscheint er hier schlicht; auf der Website gilt der Stil des Hinweis-Blocks."
+
+#: build/admin/set-editor.js:4
+msgid "Enter valid dates to see the preview."
+msgstr "Geben Sie gültige Daten ein, um die Vorschau zu sehen."
+
+#: build/admin/set-editor.js:4
 msgid "Structure"
 msgstr "Aufbau"
 
@@ -1435,8 +1451,8 @@ msgid "Copies Monday’s entry to Tuesday through Friday to save typing."
 msgstr "Überträgt den Montag auf Dienstag bis Freitag und spart Tipparbeit."
 
 #: includes/Admin/HelpPage.php:201
-msgid "Periods are date ranges with different hours: vacation, company holidays, reduced summer hours, extended hours before Christmas, a training day. They are planned in advance and take effect on their own. Past periods are hidden in the editor but kept."
-msgstr "Zeiträume sind Datumsbereiche mit abweichenden Zeiten: Urlaub, Betriebsferien, verkürzte Sommerzeiten, verlängerte Zeiten vor Weihnachten, ein Schulungstag. Sie werden vorab geplant und greifen von selbst. Vergangene Zeiträume werden im Editor ausgeblendet, aber behalten."
+msgid "Periods are date ranges with different hours: vacation, company holidays, reduced summer hours, extended hours before Christmas, a training day. They are planned in advance and take effect on their own. Past periods are hidden in the editor but kept. Each period shows a preview of its notice, so you can check text and style before saving."
+msgstr "Zeiträume sind Datumsbereiche mit abweichenden Zeiten: Urlaub, Betriebsferien, verkürzte Sommerzeiten, verlängerte Zeiten vor Weihnachten, ein Schulungstag. Sie werden vorab geplant und greifen von selbst. Vergangene Zeiträume werden im Editor ausgeblendet, aber behalten. Jeder Zeitraum zeigt eine Vorschau seines Hinweises, sodass Sie Text und Darstellung vor dem Speichern prüfen können."
 
 #: includes/Admin/HelpPage.php:204
 msgid "Shown in the notice and used as the row label in the editor, e.g. “Summer break”."

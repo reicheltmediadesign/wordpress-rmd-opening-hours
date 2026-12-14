@@ -1,7 +1,8 @@
 <?php
 /**
- * POST /rmd-opening-hours/v1/preview – renders the opening hours for the
- * unsaved state of the set editor. Nothing is stored; the payload runs
+ * POST /rmd-opening-hours/v1/preview – renders the opening hours (or, with
+ * "notice", the notice of the first period) for the unsaved state of the set
+ * editor. Nothing is stored; the payload runs
  * through the Validator like a save would.
  *
  * @package RMD\OpeningHours
@@ -13,6 +14,7 @@ use RMD\OpeningHours\Admin\SaveHandler;
 use RMD\OpeningHours\Capabilities;
 use RMD\OpeningHours\Domain\SetData;
 use RMD\OpeningHours\ExportImport;
+use RMD\OpeningHours\Render\NoticeRenderer;
 use RMD\OpeningHours\Render\Renderer;
 use RMD\OpeningHours\Settings;
 use WP_Error;
@@ -51,8 +53,9 @@ final class PreviewController {
 
 		$result = ExportImport::validator()->normalize_set( $raw['data'], (string) Settings::get( 'default_state', 'SN' ) );
 		$set    = SetData::from_arrays( 0, 'preview', '', $result['data'] );
+		$html   = ! empty( $raw['notice'] ) ? NoticeRenderer::preview( $set ) : Renderer::render( $set );
 
-		$response = new WP_REST_Response( [ 'html' => Renderer::render( $set ) ] );
+		$response = new WP_REST_Response( [ 'html' => $html ] );
 		$response->header( 'Cache-Control', 'no-store' );
 		return $response;
 	}

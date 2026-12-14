@@ -13,6 +13,7 @@ import { chevronDown, chevronUp, plus, trash } from '@wordpress/icons';
 import { isValidDate, newPeriod, periodStatus } from '../model';
 import DayEditor from './DayEditor';
 import WeekEditor from './WeekEditor';
+import Preview from './Preview';
 
 const MODES = [
 	{ value: 'closed', label: __( 'Closed', 'rmd-opening-hours' ) },
@@ -65,9 +66,21 @@ function dateErrorFor( period ) {
 	return '';
 }
 
-function PeriodRow( { config, period, savedInvalid, onChange, onRemove } ) {
+function PeriodRow( {
+	config,
+	period,
+	display,
+	savedInvalid,
+	onChange,
+	onRemove,
+} ) {
 	const [ open, setOpen ] = useState( period.name === '' || savedInvalid );
 	const set = ( patch ) => onChange( { ...period, ...patch } );
+	// Only this period is sent; the display settings are needed for the time format.
+	const request = useMemo(
+		() => ( { notice: true, data: { periods: [ period ], display } } ),
+		[ period, display ]
+	);
 	const dateError = dateErrorFor( period );
 	// Errors only show for periods that were saved with them; new input is
 	// checked when the set is saved.
@@ -144,131 +157,52 @@ function PeriodRow( { config, period, savedInvalid, onChange, onRemove } ) {
 
 			{ open && (
 				<div className="rmd-oh-period__body">
-					<div className="rmd-oh-grid rmd-oh-grid--3">
-						<TextControl
-							label={ __( 'Name', 'rmd-opening-hours' ) }
-							help={ __(
-								'Shown in the notice, e.g. “Summer break”.',
-								'rmd-opening-hours'
-							) }
-							value={ period.name }
-							maxLength={ config.limits.name }
-							onChange={ ( value ) => set( { name: value } ) }
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-						<TextControl
-							label={ __( 'From', 'rmd-opening-hours' ) }
-							type="date"
-							value={ period.start }
-							onChange={ ( value ) => set( { start: value } ) }
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-						<TextControl
-							label={ __(
-								'Until (inclusive)',
-								'rmd-opening-hours'
-							) }
-							type="date"
-							value={ period.end }
-							onChange={ ( value ) => set( { end: value } ) }
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-					</div>
-					{ showError && (
-						<Notice status="error" isDismissible={ false }>
-							{ dateError }{ ' ' }
-							{ __(
-								'This period is not used until it is corrected.',
-								'rmd-opening-hours'
-							) }
-						</Notice>
-					) }
-					<div className="rmd-oh-grid rmd-oh-grid--3">
-						<SelectControl
-							label={ __(
-								'During this period',
-								'rmd-opening-hours'
-							) }
-							value={ period.mode }
-							options={ MODES }
-							onChange={ ( value ) => set( { mode: value } ) }
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-						<TextControl
-							label={ __(
-								'Lead time for the notice (days)',
-								'rmd-opening-hours'
-							) }
-							help={ sprintf(
-								/* translators: %d: default lead time */
-								__(
-									'Empty = plugin default (%d days).',
+					<fieldset className="rmd-oh-display__group">
+						<legend>{ __( 'Period', 'rmd-opening-hours' ) }</legend>
+						<div className="rmd-oh-grid rmd-oh-grid--3">
+							<TextControl
+								label={ __( 'Name', 'rmd-opening-hours' ) }
+								help={ __(
+									'Shown in the notice, e.g. “Summer break”.',
 									'rmd-opening-hours'
-								),
-								config.defaults.leadDays
-							) }
-							type="number"
-							min={ 0 }
-							max={ 365 }
-							value={
-								period.lead_days === null
-									? ''
-									: period.lead_days
-							}
-							onChange={ ( value ) =>
-								set( {
-									lead_days:
-										value === ''
-											? null
-											: parseInt( value, 10 ),
-								} )
-							}
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-						<SelectControl
-							label={ __( 'Notice style', 'rmd-opening-hours' ) }
-							help={ __(
-								'Overrides the style of the notice block for this period.',
-								'rmd-opening-hours'
-							) }
-							value={ period.notice_style || '' }
-							options={ [
-								{
-									value: '',
-									label: __(
-										'As set in the block',
-										'rmd-opening-hours'
-									),
-								},
-								...Object.entries( config.noticeStyles ).map(
-									( [ value, label ] ) => ( { value, label } )
-								),
-							] }
-							onChange={ ( value ) =>
-								set( { notice_style: value } )
-							}
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-						<TextControl
-							label={ __( 'Note', 'rmd-opening-hours' ) }
-							help={ __(
-								'Optional, shown with the hours and in the notice.',
-								'rmd-opening-hours'
-							) }
-							value={ period.note }
-							maxLength={ config.limits.note }
-							onChange={ ( value ) => set( { note: value } ) }
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-						/>
-					</div>
-					<div className="rmd-oh-grid rmd-oh-grid--2">
+								) }
+								value={ period.name }
+								maxLength={ config.limits.name }
+								onChange={ ( value ) => set( { name: value } ) }
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
+							<TextControl
+								label={ __( 'From', 'rmd-opening-hours' ) }
+								type="date"
+								value={ period.start }
+								onChange={ ( value ) =>
+									set( { start: value } )
+								}
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
+							<TextControl
+								label={ __(
+									'Until (inclusive)',
+									'rmd-opening-hours'
+								) }
+								type="date"
+								value={ period.end }
+								onChange={ ( value ) => set( { end: value } ) }
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
+						</div>
+						{ showError && (
+							<Notice status="error" isDismissible={ false }>
+								{ dateError }{ ' ' }
+								{ __(
+									'This period is not used until it is corrected.',
+									'rmd-opening-hours'
+								) }
+							</Notice>
+						) }
 						<ToggleControl
 							label={ __(
 								'Repeats every year (same dates)',
@@ -280,57 +214,173 @@ function PeriodRow( { config, period, savedInvalid, onChange, onRemove } ) {
 							}
 							__nextHasNoMarginBottom
 						/>
-						{ period.mode !== 'closed' && (
-							<CheckboxControl
+					</fieldset>
+					<fieldset className="rmd-oh-display__group">
+						<legend>{ __( 'Hours', 'rmd-opening-hours' ) }</legend>
+						<div className="rmd-oh-grid rmd-oh-grid--2">
+							<SelectControl
 								label={ __(
-									'Also open on public holidays in this period',
+									'During this period',
 									'rmd-opening-hours'
 								) }
-								help={ __(
-									'Otherwise the holiday rules win over these hours.',
-									'rmd-opening-hours'
-								) }
-								checked={ period.ignore_holidays }
-								onChange={ ( value ) =>
-									set( { ignore_holidays: value } )
-								}
+								value={ period.mode }
+								options={ MODES }
+								onChange={ ( value ) => set( { mode: value } ) }
 								__nextHasNoMarginBottom
+								__next40pxDefaultSize
 							/>
+							{ period.mode !== 'closed' && (
+								<CheckboxControl
+									label={ __(
+										'Also open on public holidays in this period',
+										'rmd-opening-hours'
+									) }
+									help={ __(
+										'Otherwise the holiday rules win over these hours.',
+										'rmd-opening-hours'
+									) }
+									checked={ period.ignore_holidays }
+									onChange={ ( value ) =>
+										set( { ignore_holidays: value } )
+									}
+									__nextHasNoMarginBottom
+								/>
+							) }
+						</div>
+						{ period.mode === 'daily' && (
+							<div className="rmd-oh-period__hours">
+								<p className="description">
+									{ __(
+										'Hours on every day of the period:',
+										'rmd-opening-hours'
+									) }
+								</p>
+								<DayEditor
+									config={ config }
+									value={ period.day }
+									onChange={ ( value ) =>
+										set( { day: value } )
+									}
+									compact
+								/>
+							</div>
 						) }
+						{ period.mode === 'weekly' && (
+							<div className="rmd-oh-period__hours">
+								<p className="description">
+									{ __(
+										'Weekly hours during the period:',
+										'rmd-opening-hours'
+									) }
+								</p>
+								<WeekEditor
+									config={ config }
+									week={ period.week }
+									onChange={ ( value ) =>
+										set( { week: value } )
+									}
+									compact
+								/>
+							</div>
+						) }
+					</fieldset>
+					<div className="rmd-oh-display__body">
+						<fieldset className="rmd-oh-display__group">
+							<legend>
+								{ __( 'Notice', 'rmd-opening-hours' ) }
+							</legend>
+							<div className="rmd-oh-display__fields">
+								<TextControl
+									label={ __(
+										'Lead time for the notice (days)',
+										'rmd-opening-hours'
+									) }
+									help={ sprintf(
+										/* translators: %d: default lead time */
+										__(
+											'Empty = plugin default (%d days).',
+											'rmd-opening-hours'
+										),
+										config.defaults.leadDays
+									) }
+									type="number"
+									min={ 0 }
+									max={ 365 }
+									value={
+										period.lead_days === null
+											? ''
+											: period.lead_days
+									}
+									onChange={ ( value ) =>
+										set( {
+											lead_days:
+												value === ''
+													? null
+													: parseInt( value, 10 ),
+										} )
+									}
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+								/>
+								<SelectControl
+									label={ __(
+										'Notice style',
+										'rmd-opening-hours'
+									) }
+									help={ __(
+										'Overrides the style of the notice block for this period.',
+										'rmd-opening-hours'
+									) }
+									value={ period.notice_style || '' }
+									options={ [
+										{
+											value: '',
+											label: __(
+												'As set in the block',
+												'rmd-opening-hours'
+											),
+										},
+										...Object.entries(
+											config.noticeStyles
+										).map( ( [ value, label ] ) => ( {
+											value,
+											label,
+										} ) ),
+									] }
+									onChange={ ( value ) =>
+										set( { notice_style: value } )
+									}
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+								/>
+								<TextControl
+									label={ __( 'Note', 'rmd-opening-hours' ) }
+									help={ __(
+										'Optional, shown with the hours and in the notice.',
+										'rmd-opening-hours'
+									) }
+									value={ period.note }
+									maxLength={ config.limits.note }
+									onChange={ ( value ) =>
+										set( { note: value } )
+									}
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+								/>
+							</div>
+						</fieldset>
+						<Preview
+							request={ request }
+							description={ __(
+								'Shows the notice for this period, including unsaved changes. Without a style of its own it is shown plain here; on the website the style of the notice block applies.',
+								'rmd-opening-hours'
+							) }
+							emptyText={ __(
+								'Enter valid dates to see the preview.',
+								'rmd-opening-hours'
+							) }
+						/>
 					</div>
-
-					{ period.mode === 'daily' && (
-						<div className="rmd-oh-period__hours">
-							<p className="description">
-								{ __(
-									'Hours on every day of the period:',
-									'rmd-opening-hours'
-								) }
-							</p>
-							<DayEditor
-								config={ config }
-								value={ period.day }
-								onChange={ ( value ) => set( { day: value } ) }
-								compact
-							/>
-						</div>
-					) }
-					{ period.mode === 'weekly' && (
-						<div className="rmd-oh-period__hours">
-							<p className="description">
-								{ __(
-									'Weekly hours during the period:',
-									'rmd-opening-hours'
-								) }
-							</p>
-							<WeekEditor
-								config={ config }
-								week={ period.week }
-								onChange={ ( value ) => set( { week: value } ) }
-								compact
-							/>
-						</div>
-					) }
 				</div>
 			) }
 		</div>
@@ -341,6 +391,7 @@ export default function PeriodsEditor( {
 	config,
 	periods,
 	savedPeriods,
+	display,
 	onChange,
 } ) {
 	const [ showPast, setShowPast ] = useState( false );
@@ -408,6 +459,7 @@ export default function PeriodsEditor( {
 					key={ period.uid }
 					config={ config }
 					period={ period }
+					display={ display }
 					savedInvalid={ saved.invalid.has( period.uid ) }
 					onChange={ ( next ) => replace( period.uid, next ) }
 					onRemove={ () => remove( period.uid ) }

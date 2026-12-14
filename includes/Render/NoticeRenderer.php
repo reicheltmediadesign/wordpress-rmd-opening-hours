@@ -68,6 +68,32 @@ final class NoticeRenderer {
 	}
 
 	/**
+	 * The notice of the set's first period for the editor preview: always
+	 * visible, whatever its dates and lead time. Empty when the period cannot
+	 * be used (invalid dates).
+	 */
+	public static function preview( SetData $set ): string {
+		$period = $set->periods[0] ?? null;
+		if ( ! $period instanceof Period || ! $period->is_usable() ) {
+			return '';
+		}
+
+		$today      = Clock::today();
+		$occurrence = $period->next_occurrence( $today ) ?? [
+			'start' => $period->start,
+			'end'   => $period->end,
+		];
+		$notice     = [
+			'period'       => $period,
+			'start'        => $occurrence['start'],
+			'end'          => $occurrence['end'],
+			'visible_from' => $occurrence['start'],
+		];
+
+		return '<div class="rmd-oh-notices">' . self::item( $set, $notice, (string) Settings::get( 'notice_template' ), $today, Clock::timezone(), (bool) Settings::get( 'notice_dismissible', true ), true ) . '</div>';
+	}
+
+	/**
 	 * @param SetData[] $sets
 	 */
 	private static function reference_slug( array $sets ): string {
@@ -77,10 +103,10 @@ final class NoticeRenderer {
 	/**
 	 * @param array{period: Period, start: string, end: string, visible_from: string} $notice
 	 */
-	private static function item( SetData $set, array $notice, string $template, string $today, \DateTimeZone $tz, bool $dismissible ): string {
+	private static function item( SetData $set, array $notice, string $template, string $today, \DateTimeZone $tz, bool $dismissible, bool $force_visible = false ): string {
 		$from   = ( new DateTimeImmutable( $notice['visible_from'] . ' 00:00:00', $tz ) )->getTimestamp();
 		$until  = ( new DateTimeImmutable( Dates::add_days( $notice['end'], 1 ) . ' 00:00:00', $tz ) )->getTimestamp();
-		$active = NoticeSelector::is_active( $notice, $today );
+		$active = $force_visible || NoticeSelector::is_active( $notice, $today );
 		$key    = $set->slug . ':' . $notice['period']->uid . ':' . $notice['start'];
 
 		$classes = [ 'rmd-oh-notice', 'rmd-oh-notice--' . $notice['period']->mode ];

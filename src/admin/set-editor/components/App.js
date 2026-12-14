@@ -55,6 +55,7 @@ export default function App( { config, initial, onChange } ) {
 								config={ config }
 								periods={ data.periods }
 								savedPeriods={ savedPeriods }
+								display={ data.display }
 								onChange={ update( 'periods' ) }
 							/>
 						);

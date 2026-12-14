@@ -1,10 +1,12 @@
 import { __ } from '@wordpress/i18n';
+import { useMemo } from '@wordpress/element';
 import { SelectControl, ToggleControl } from '@wordpress/components';
 
-import DisplayPreview from './DisplayPreview';
+import Preview from './Preview';
 
 export default function DisplayPanel( { config, data, value, onChange } ) {
 	const set = ( patch ) => onChange( { ...value, ...patch } );
+	const request = useMemo( () => ( { data } ), [ data ] );
 	const toOptions = ( map ) =>
 		Object.entries( map ).map( ( [ v, label ] ) => ( {
 			value: v,
@@ -165,7 +167,13 @@ export default function DisplayPanel( { config, data, value, onChange } ) {
 						</div>
 					</fieldset>
 				</div>
-				<DisplayPreview data={ data } />
+				<Preview
+					request={ request }
+					description={ __(
+						'Shows the current entries of all tabs, including unsaved changes. Colors and fonts follow your theme on the website.',
+						'rmd-opening-hours'
+					) }
+				/>
 			</div>
 		</div>
 	);
