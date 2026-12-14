@@ -27,6 +27,9 @@ final class Validator {
 	public const TIME_STYLES = [ '24h', '24h-suffix', '24h-short', '12h' ];
 	public const DAY_NAMES   = [ 'auto', 'short', 'long' ];
 
+	/** Notice styles a period may force; '' leaves the choice to the block or shortcode. */
+	public const NOTICE_STYLES = [ 'plain', 'box', 'accent', 'highlight' ];
+
 	public const SCHEMA_TYPES = [
 		'LocalBusiness',
 		'Store',
@@ -405,6 +408,11 @@ final class Validator {
 			$lead_days = $this->int_in_range( $raw['lead_days'], 0, self::MAX_LEAD_DAYS, null, $path . '.lead_days' );
 		}
 
+		$notice_style = (string) ( $raw['notice_style'] ?? '' );
+		if ( ! in_array( $notice_style, self::NOTICE_STYLES, true ) ) {
+			$notice_style = '';
+		}
+
 		$day  = null;
 		$week = null;
 		if ( Period::DAILY === $mode ) {
@@ -425,6 +433,7 @@ final class Validator {
 			'note'            => $this->text( (string) ( $raw['note'] ?? '' ), self::MAX_NOTE ),
 			'lead_days'       => $lead_days,
 			'ignore_holidays' => $this->bool( $raw['ignore_holidays'] ?? false ),
+			'notice_style'    => $notice_style,
 		];
 	}
 

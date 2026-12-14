@@ -30,7 +30,8 @@ final class Period {
 		public readonly ?array $week,
 		public readonly string $note = '',
 		public readonly ?int $lead_days = null,
-		public readonly bool $ignore_holidays = false
+		public readonly bool $ignore_holidays = false,
+		public readonly string $notice_style = ''
 	) {}
 
 	public static function from_array( array $data ): self {
@@ -53,7 +54,8 @@ final class Period {
 			$week,
 			(string) ( $data['note'] ?? '' ),
 			isset( $data['lead_days'] ) && null !== $data['lead_days'] ? (int) $data['lead_days'] : null,
-			(bool) ( $data['ignore_holidays'] ?? false )
+			(bool) ( $data['ignore_holidays'] ?? false ),
+			(string) ( $data['notice_style'] ?? '' )
 		);
 	}
 
@@ -78,6 +80,7 @@ final class Period {
 			'note'            => $this->note,
 			'lead_days'       => $this->lead_days,
 			'ignore_holidays' => $this->ignore_holidays,
+			'notice_style'    => $this->notice_style,
 		];
 	}
 

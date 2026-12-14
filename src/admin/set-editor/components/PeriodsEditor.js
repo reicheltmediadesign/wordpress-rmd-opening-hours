@@ -230,6 +230,31 @@ function PeriodRow( { config, period, savedInvalid, onChange, onRemove } ) {
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
 						/>
+						<SelectControl
+							label={ __( 'Notice style', 'rmd-opening-hours' ) }
+							help={ __(
+								'Overrides the style of the notice block for this period.',
+								'rmd-opening-hours'
+							) }
+							value={ period.notice_style || '' }
+							options={ [
+								{
+									value: '',
+									label: __(
+										'As set in the block',
+										'rmd-opening-hours'
+									),
+								},
+								...Object.entries( config.noticeStyles ).map(
+									( [ value, label ] ) => ( { value, label } )
+								),
+							] }
+							onChange={ ( value ) =>
+								set( { notice_style: value } )
+							}
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+						/>
 						<TextControl
 							label={ __( 'Note', 'rmd-opening-hours' ) }
 							help={ __(

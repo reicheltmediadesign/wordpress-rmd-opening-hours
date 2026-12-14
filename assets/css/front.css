@@ -14,7 +14,8 @@
  *   .rmd-oh-notices              notice container (.has-visible)
  *   .rmd-oh-notice               one notice (.rmd-oh-notice--closed | --daily | --weekly, .is-running); unstyled by default,
  *                                pick a block style on the container for a highlighted look: "Box" (.is-style-box),
- *                                "Accent" (.is-style-accent, bar on the left) or "Highlight" (.is-style-highlight, gradient)
+ *                                "Accent" (.is-style-accent, bar on the left) or "Highlight" (.is-style-highlight, gradient);
+ *                                a period can force its own style: .rmd-oh-notice--style-plain | -box | -accent | -highlight
  *   .rmd-oh-notice__name / __start / __end / __hours / __note / __set   placeholder values inside the text
  */
 
@@ -193,8 +194,13 @@
 	margin: 0 0 0.75em;
 }
 
-/* Optional "Box" block style (class is-style-box on the block or shortcode class="is-style-box") */
-.is-style-box .rmd-oh-notice {
+/*
+ * Notice styles. Either for all notices via the block style on the container (is-style-box, also as
+ * shortcode class="is-style-box"), or for one notice via the period setting (rmd-oh-notice--style-box),
+ * which wins over the container.
+ */
+.is-style-box .rmd-oh-notice,
+.rmd-oh-notices .rmd-oh-notice.rmd-oh-notice--style-box {
 	padding: var(--rmd-oh-notice-padding);
 	background: var(--rmd-oh-notice-bg);
 	color: var(--rmd-oh-notice-color);
@@ -202,21 +208,34 @@
 	border-radius: var(--rmd-oh-notice-radius);
 }
 
-/* "Accent" block style: colored bar on the left, very pale fill */
-.is-style-accent .rmd-oh-notice {
+/* "Accent": colored bar on the left, very pale fill */
+.is-style-accent .rmd-oh-notice,
+.rmd-oh-notices .rmd-oh-notice.rmd-oh-notice--style-accent {
 	padding: var(--rmd-oh-notice-padding);
 	background: var(--rmd-oh-notice-accent-bg);
 	color: var(--rmd-oh-notice-highlight-color);
+	border: 0;
 	border-left: var(--rmd-oh-notice-accent-width) solid var(--rmd-oh-notice-accent);
 	border-radius: var(--rmd-oh-notice-radius);
 }
 
-/* "Highlight" block style: stronger gradient fill */
-.is-style-highlight .rmd-oh-notice {
+/* "Highlight": stronger gradient fill */
+.is-style-highlight .rmd-oh-notice,
+.rmd-oh-notices .rmd-oh-notice.rmd-oh-notice--style-highlight {
 	padding: var(--rmd-oh-notice-padding);
 	background: var(--rmd-oh-notice-highlight-bg);
 	color: var(--rmd-oh-notice-highlight-color);
+	border: 0;
 	border-radius: var(--rmd-oh-notice-radius);
+}
+
+/* "Plain" chosen for one period inside a styled container */
+.rmd-oh-notices .rmd-oh-notice.rmd-oh-notice--style-plain {
+	padding: 0;
+	background: none;
+	color: inherit;
+	border: 0;
+	border-radius: 0;
 }
 
 .rmd-oh-notice[hidden] {

@@ -1071,6 +1071,39 @@ msgid "The preview data is invalid."
 msgstr "Die Vorschaudaten sind ungültig."
 
 #: build/admin/set-editor.js:4
+#: includes/Admin/HelpPage.php:207
+msgid "Notice style"
+msgstr "Darstellung des Hinweises"
+
+#: build/admin/set-editor.js:4
+msgid "Overrides the style of the notice block for this period."
+msgstr "Überschreibt für diesen Zeitraum den Stil des Hinweis-Blocks."
+
+#: build/admin/set-editor.js:4
+msgid "As set in the block"
+msgstr "Wie im Block eingestellt"
+
+#: includes/Admin/HelpPage.php:207
+msgid "How the notice for this period looks: Plain, Box, Accent or Highlight. “As set in the block” keeps the style chosen in the notice block or shortcode; any other choice overrides it for this period, e.g. to make a closure stand out."
+msgstr "Wie der Hinweis für diesen Zeitraum aussieht: Schlicht, Box, Akzent oder Hervorgehoben. „Wie im Block eingestellt“ behält den im Hinweis-Block oder Shortcode gewählten Stil; jede andere Auswahl überschreibt ihn für diesen Zeitraum, z. B. um eine Schließung hervorzuheben."
+
+#: includes/Labels.php
+msgid "Plain"
+msgstr "Schlicht"
+
+#: includes/Labels.php
+msgid "Box"
+msgstr "Box"
+
+#: includes/Labels.php
+msgid "Accent"
+msgstr "Akzent"
+
+#: includes/Labels.php
+msgid "Highlight"
+msgstr "Hervorgehoben"
+
+#: build/admin/set-editor.js:4
 msgid "Structure"
 msgstr "Aufbau"
 

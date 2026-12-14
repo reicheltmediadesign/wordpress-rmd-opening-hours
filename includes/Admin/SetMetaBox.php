@@ -146,6 +146,7 @@ final class SetMetaBox {
 			'layouts'      => Labels::layouts(),
 			'timeStyles'   => Labels::time_styles(),
 			'dayNames'     => Labels::day_names(),
+			'noticeStyles' => Labels::notice_styles(),
 			'schemaTypes'  => Validator::SCHEMA_TYPES,
 			'limits'       => [
 				'slots'   => Validator::MAX_SLOTS_PER_DAY,
