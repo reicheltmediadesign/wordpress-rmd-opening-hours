@@ -4,7 +4,7 @@ Tags: opening hours, business hours, holidays, block, shortcode
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.11
+Stable tag: 0.1.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ RMD Opening Hours lets site owners maintain their own opening hours without touc
 Yes. Upcoming notices are embedded (hidden) in the page with their exact display window and revealed by a small script at the right time. Known page caches are also purged when hours are saved and once a day.
 
 == Changelog ==
+
+= 0.1.12 =
+* New: switch "Show the hours in the notice" per period; turn it off when the name already says it (e.g. "Closed over Christmas"), so the notice no longer ends with "closed" or the times.
 
 = 0.1.11 =
 * New: each period in the set editor shows a live preview of its notice, including unsaved changes and the chosen notice style.
