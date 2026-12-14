@@ -6,14 +6,15 @@ import apiFetch from '@wordpress/api-fetch';
 const DELAY = 300;
 
 /**
- * Live preview of the set as the website would show it. The server renders
- * the unsaved editor state, so layouts and options look exactly like the
- * front end.
+ * Live preview as the website would show it. The server renders the unsaved
+ * editor state, so layouts and styles look exactly like the front end.
  *
  * @param {Object} props
- * @param {Object} props.data Whole set as held by the editor.
+ * @param {Object} props.request     Body for the preview endpoint; must keep its identity while unchanged.
+ * @param {string} props.description Explanation below the preview.
+ * @param {string} props.emptyText   Shown when there is nothing to render.
  */
-export default function DisplayPreview( { data } ) {
+export default function Preview( { request, description, emptyText = '' } ) {
 	const [ html, setHtml ] = useState( null );
 	const [ failed, setFailed ] = useState( false );
 	const [ loading, setLoading ] = useState( true );
@@ -29,7 +30,7 @@ export default function DisplayPreview( { data } ) {
 			apiFetch( {
 				path: '/rmd-opening-hours/v1/preview',
 				method: 'POST',
-				data: { data },
+				data: request,
 				signal: controller?.signal,
 			} )
 				.then( ( response ) => {
@@ -50,7 +51,7 @@ export default function DisplayPreview( { data } ) {
 			clearTimeout( timer );
 			controller?.abort();
 		};
-	}, [ data ] );
+	}, [ request ] );
 
 	return (
 		<fieldset className="rmd-oh-display__group rmd-oh-preview">
@@ -64,7 +65,10 @@ export default function DisplayPreview( { data } ) {
 				</p>
 			) }
 			{ html === null && ! failed && <Spinner /> }
-			{ html !== null && ! failed && (
+			{ html === '' && ! failed && emptyText && (
+				<p className="rmd-oh-preview__empty">{ emptyText }</p>
+			) }
+			{ !! html && ! failed && (
 				<div
 					className={
 						loading
@@ -75,12 +79,7 @@ export default function DisplayPreview( { data } ) {
 					dangerouslySetInnerHTML={ { __html: html } }
 				/>
 			) }
-			<p className="description">
-				{ __(
-					'Shows the current entries of all tabs, including unsaved changes. Colors and fonts follow your theme on the website.',
-					'rmd-opening-hours'
-				) }
-			</p>
+			<p className="description">{ description }</p>
 		</fieldset>
 	);
 }

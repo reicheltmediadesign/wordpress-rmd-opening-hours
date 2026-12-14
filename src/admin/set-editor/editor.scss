@@ -73,6 +73,11 @@
 		color: #d63638;
 	}
 
+	.rmd-oh-preview__empty {
+		margin: 0;
+		color: #50575e;
+	}
+
 	.rmd-oh-display__group {
 		min-width: 0;
 		margin: 0;
@@ -232,8 +237,23 @@
 	}
 
 	.rmd-oh-period__body {
-		padding: 4px 16px 16px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 16px;
 		border-top: 1px solid #f0f0f1;
+
+		.rmd-oh-display__body {
+			margin-top: 0;
+		}
+
+		.rmd-oh-grid {
+			margin: 4px 0 12px;
+		}
+
+		.rmd-oh-preview {
+			position: static;
+		}
 	}
 
 	.rmd-oh-period__hours {

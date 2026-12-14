@@ -198,7 +198,7 @@ final class HelpPage {
 
 	private static function section_periods(): void {
 		self::heading( 'periods', __( 'Periods', 'rmd-opening-hours' ) );
-		self::p( __( 'Periods are date ranges with different hours: vacation, company holidays, reduced summer hours, extended hours before Christmas, a training day. They are planned in advance and take effect on their own. Past periods are hidden in the editor but kept.', 'rmd-opening-hours' ) );
+		self::p( __( 'Periods are date ranges with different hours: vacation, company holidays, reduced summer hours, extended hours before Christmas, a training day. They are planned in advance and take effect on their own. Past periods are hidden in the editor but kept. Each period shows a preview of its notice, so you can check text and style before saving.', 'rmd-opening-hours' ) );
 		self::dl(
 			[
 				[ __( 'Name', 'rmd-opening-hours' ), __( 'Shown in the notice and used as the row label in the editor, e.g. “Summer break”.', 'rmd-opening-hours' ) ],

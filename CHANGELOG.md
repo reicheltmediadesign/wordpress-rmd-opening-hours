@@ -3,6 +3,16 @@
 All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **Notice preview per period**: each period in the set editor shows its notice as the website would, including unsaved changes and the chosen notice style.
+
+### Changed
+
+- **Period form tidied up**: the fields of a period are grouped into “Period”, “Hours” and “Notice”, matching the Display tab.
+
 ## [0.1.10] – 2026-12-14
 
 ### Added
