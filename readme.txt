@@ -47,6 +47,7 @@ Yes. Upcoming notices are embedded (hidden) in the page with their exact display
 * Changed: the hours in a notice start on a new line; turn on "Compact (one line)" for the previous single-line notice.
 * Changed: the button in the text import is called "Apply as regular hours".
 * Fixed: the text import ignores holiday names and the disclaimer in hours copied from Google Maps.
+* Fixed: space below the notice in classic themes, where the following paragraph stuck directly to it.
 * Fixed: the hours table no longer shows a line at the top and left only in themes that frame tables (e.g. Twenty Fifteen).
 
 = 0.1.13 =
