@@ -115,6 +115,30 @@ describe( 'parseOpeningHours', () => {
 		expect( unclear.skipped ).toEqual( [ 'Feiertage siehe Aushang' ] );
 	} );
 
+	it( 'ignores holiday names and disclaimers copied from Google Maps', () => {
+		const result = parseOpeningHours(
+			'Öffnungszeiten: \nMittwoch\t08:00–12:00\nDonnerstag\n(Silvester)\n08:00–12:00, 15:00–17:00\nDie Öffnungszeiten können abweichen.\nFreitag\n(Neujahr)\n08:00–12:00\nDie Öffnungszeiten können abweichen.\nSamstag\tGeschlossen\nSonntag\tGeschlossen\nMontag\t08:00–12:00, 15:00–17:00\nDienstag\t08:00–12:00'
+		);
+		expect( hours( result, 'wed' ) ).toBe( '08:00-12:00' );
+		expect( hours( result, 'thu' ) ).toBe( '08:00-12:00,15:00-17:00' );
+		expect( hours( result, 'fri' ) ).toBe( '08:00-12:00' );
+		expect( hours( result, 'sat' ) ).toBe( 'closed' );
+		expect( hours( result, 'mon' ) ).toBe( '08:00-12:00,15:00-17:00' );
+		expect( result.week.thu.note ).toBe( '' );
+		expect( result.week.fri.note ).toBe( '' );
+		expect( result.skipped ).toEqual( [
+			'(Silvester)',
+			'Die Öffnungszeiten können abweichen.',
+			'(Neujahr)',
+		] );
+
+		const english = parseOpeningHours(
+			'Thursday\n(New Year’s Eve)\n8 am–12 pm\nHours might differ\nFriday\tClosed'
+		);
+		expect( hours( english, 'thu' ) ).toBe( '08:00-12:00' );
+		expect( english.week.thu.note ).toBe( '' );
+	} );
+
 	it( 'reports when nothing was found', () => {
 		const result = parseOpeningHours(
 			'Herzlich willkommen auf unserer Website.'

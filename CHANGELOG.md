@@ -3,6 +3,23 @@
 All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **Notice options “Show the dates of the period” and “Compact (one line)”** for the notice block and shortcode (`dates`, `compact`). Turn the dates off when the name of the period already contains them.
+- **Dates next to the weekdays of a short period**: with “Different weekly hours” and a period of up to seven days, the set editor shows only the days of the period, each with its date. Yearly periods keep the full week.
+
+### Changed
+
+- **The hours in a notice start on a new line** below the name and dates. Turn on “Compact (one line)” to keep the previous single-line notice.
+- The button in the text import is called “Apply as regular hours”.
+
+### Fixed
+
+- **Text import of hours copied from Google Maps**: the holiday name below a day (“(Silvester)”) and the line “Die Öffnungszeiten können abweichen.” are ignored instead of ending up as a note.
+- **Table borders in themes that frame tables**: themes such as Twenty Fifteen drew a line above and left of the hours table only.
+
 ## [0.1.13] – 2026-12-14
 
 ### Changed

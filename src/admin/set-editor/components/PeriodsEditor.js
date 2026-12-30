@@ -11,7 +11,13 @@ import {
 } from '@wordpress/components';
 import { chevronDown, chevronUp, plus, trash } from '@wordpress/icons';
 
-import { isPastPeriod, isValidDate, newPeriod, periodStatus } from '../model';
+import {
+	WEEKDAYS,
+	isPastPeriod,
+	isValidDate,
+	newPeriod,
+	periodStatus,
+} from '../model';
 import DayEditor from './DayEditor';
 import WeekEditor from './WeekEditor';
 import Preview from './Preview';
@@ -42,6 +48,37 @@ function formatDate( ymd ) {
 	}
 	const [ y, m, d ] = ymd.split( '-' );
 	return `${ d }.${ m }.${ y }`;
+}
+
+/**
+ * The days of a period of at most one week, in chronological order. Longer,
+ * invalid and yearly periods (whose weekdays shift) return null.
+ *
+ * @param {Object} period
+ * @return {Array<{key: string, label: string}>|null} Weekday key and date label per day.
+ */
+function shortPeriodDays( period ) {
+	if (
+		period.recurring ||
+		! isValidDate( period.start ) ||
+		! isValidDate( period.end )
+	) {
+		return null;
+	}
+	const start = Date.parse( `${ period.start }T00:00:00Z` );
+	const count =
+		( Date.parse( `${ period.end }T00:00:00Z` ) - start ) / 86400000 + 1;
+	if ( count < 1 || count > 7 ) {
+		return null;
+	}
+	return Array.from( { length: count }, ( _, i ) => {
+		const date = new Date( start + i * 86400000 );
+		const [ , m, d ] = date.toISOString().slice( 0, 10 ).split( '-' );
+		return {
+			key: WEEKDAYS[ ( date.getUTCDay() + 6 ) % 7 ],
+			label: `${ d }.${ m }.`,
+		};
+	} );
 }
 
 function dateErrorFor( period ) {
@@ -277,6 +314,7 @@ function PeriodRow( {
 								<WeekEditor
 									config={ config }
 									week={ period.week }
+									days={ shortPeriodDays( period ) }
 									onChange={ ( value ) =>
 										set( { week: value } )
 									}

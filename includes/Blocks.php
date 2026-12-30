@@ -105,6 +105,8 @@ final class Blocks {
 				'lead_days'   => (int) ( $attributes['leadDays'] ?? 0 ),
 				'template'    => wp_kses( (string) ( $attributes['template'] ?? '' ), Shortcodes::template_html() ),
 				'dismissible' => self::tri_state( $attributes['dismissible'] ?? '' ),
+				'show_dates'  => ! isset( $attributes['showDates'] ) || ! empty( $attributes['showDates'] ),
+				'compact'     => ! empty( $attributes['compact'] ),
 			]
 		);
 

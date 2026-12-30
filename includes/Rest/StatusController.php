@@ -93,7 +93,13 @@ final class StatusController {
 		$response = new WP_REST_Response(
 			[
 				'now'  => Clock::timestamp(),
-				'html' => NoticeRenderer::render( $sets ),
+				'html' => NoticeRenderer::render(
+					$sets,
+					[
+						'show_dates' => '0' !== (string) ( $request['dates'] ?? '1' ),
+						'compact'    => '1' === (string) ( $request['compact'] ?? '0' ),
+					]
+				),
 			]
 		);
 		$response->header( 'Cache-Control', 'no-store' );

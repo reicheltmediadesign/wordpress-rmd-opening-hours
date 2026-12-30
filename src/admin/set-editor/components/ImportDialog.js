@@ -151,7 +151,7 @@ export default function ImportDialog( { config, onApply } ) {
 							<div className="rmd-oh-import__actions">
 								<Button variant="primary" onClick={ apply }>
 									{ __(
-										'Apply to this week',
+										'Apply as regular hours',
 										'rmd-opening-hours'
 									) }
 								</Button>

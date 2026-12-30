@@ -79,6 +79,8 @@ Which hours apply on a given day: a **closed period** always wins, then a **publ
 | `lead_days` | Number of days before a period starts; `0` = plugin setting | notice |
 | `template` | Text with placeholders `{name}`, `{start}`, `{end}`, `{hours}`, `{note}`, `{set}` | notice |
 | `dismissible` | `yes`, `no` | notice |
+| `dates` | `yes`, `no` – fill the placeholders `{start}` and `{end}`; turn off when the name already contains the dates | notice |
+| `compact` | `yes`, `no` – everything on one line; otherwise the hours start on a new line | notice |
 | `next` | `yes`, `no` – show next opening/closing time | status |
 | `class` | Extra CSS classes | all |
 

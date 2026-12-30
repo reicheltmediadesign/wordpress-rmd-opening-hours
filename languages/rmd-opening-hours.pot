@@ -1543,7 +1543,7 @@ msgid "Ignored: %s"
 msgstr ""
 
 #: build/admin/set-editor.js:2
-msgid "Apply to this week"
+msgid "Apply as regular hours"
 msgstr ""
 
 #: build/admin/set-editor.js:2

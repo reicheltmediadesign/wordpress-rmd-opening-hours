@@ -259,7 +259,7 @@ final class HelpPage {
 			[ __( 'Block', 'rmd-opening-hours' ), __( 'Shows', 'rmd-opening-hours' ), __( 'Options', 'rmd-opening-hours' ) ],
 			[
 				[ __( 'Opening Hours', 'rmd-opening-hours' ), __( 'The hours of a set.', 'rmd-opening-hours' ), __( 'Set, set name as heading, layout, week shown, time format, day names, grouping (also of days that are not adjacent), highlight today, notes. “Set default” uses the set’s display settings. The general remark of the set is always shown below the hours.', 'rmd-opening-hours' ) ],
-				[ __( 'Opening Hours Notice', 'rmd-opening-hours' ), __( 'Announcements for upcoming and running periods. Empty when nothing is due.', 'rmd-opening-hours' ), __( 'Set (or all sets), lead time, dismissible, own text template. Appearance via the block styles Plain, Box, Accent and Highlight.', 'rmd-opening-hours' ) ],
+				[ __( 'Opening Hours Notice', 'rmd-opening-hours' ), __( 'Announcements for upcoming and running periods. Empty when nothing is due.', 'rmd-opening-hours' ), __( 'Set (or all sets), lead time, dismissible, show the dates of the period, compact (one line instead of the hours on a new line), own text template. Appearance via the block styles Plain, Box, Accent and Highlight.', 'rmd-opening-hours' ) ],
 				[ __( 'Open Now Status', 'rmd-opening-hours' ), __( '“Open now · closes at 18:00” or “Closed now · opens tomorrow at 09:00”, updated live in the visitor’s browser.', 'rmd-opening-hours' ), __( 'Set, show next opening/closing time.', 'rmd-opening-hours' ) ],
 			]
 		);
@@ -289,6 +289,8 @@ final class HelpPage {
 				[ '<code>lead_days</code>', __( 'Days before a period starts; <code>0</code> = plugin setting', 'rmd-opening-hours' ), 'rmd_opening_hours_notice' ],
 				[ '<code>template</code>', __( 'Own text with placeholders, see below', 'rmd-opening-hours' ), 'rmd_opening_hours_notice' ],
 				[ '<code>dismissible</code>', '<code>yes</code>, <code>no</code> – ' . __( 'visitors may close the notice', 'rmd-opening-hours' ), 'rmd_opening_hours_notice' ],
+				[ '<code>dates</code>', '<code>yes</code>, <code>no</code> – ' . __( 'show the dates of the period (placeholders {start} and {end})', 'rmd-opening-hours' ), 'rmd_opening_hours_notice' ],
+				[ '<code>compact</code>', '<code>yes</code>, <code>no</code> – ' . __( 'everything on one line; otherwise the hours start on a new line', 'rmd-opening-hours' ), 'rmd_opening_hours_notice' ],
 				[ '<code>next</code>', '<code>yes</code>, <code>no</code> – ' . __( 'show next opening or closing time', 'rmd-opening-hours' ), 'rmd_opening_hours_status' ],
 				[ '<code>class</code>', __( 'Additional CSS classes for styling', 'rmd-opening-hours' ), __( 'all', 'rmd-opening-hours' ) ],
 			]
