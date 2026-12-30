@@ -17,6 +17,7 @@
  *                                "Accent" (.is-style-accent, bar on the left) or "Highlight" (.is-style-highlight, gradient);
  *                                a period can force its own style: .rmd-oh-notice--style-plain | -box | -accent | -highlight
  *   .rmd-oh-notice__name / __start / __end / __hours / __note / __set   placeholder values inside the text
+ *   .rmd-oh-notice__break        line break before the hours (not in compact notices)
  */
 
 .rmd-oh,
@@ -50,6 +51,7 @@
 .rmd-oh__table {
 	width: 100%;
 	border-collapse: collapse;
+	border: 0; /* Themes such as Twenty Fifteen draw a top and left border on tables. */
 	margin: 0;
 }
 

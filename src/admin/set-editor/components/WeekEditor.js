@@ -15,6 +15,7 @@ import ImportDialog from './ImportDialog';
  * @param {Function} props.onChange
  * @param {boolean}  props.compact
  * @param {Function} props.onImport Receives the parser result; enables the import button.
+ * @param {Array}    props.days     Optional [{key, label}]: only these days, in this order, with a date label.
  */
 export default function WeekEditor( {
 	config,
@@ -22,7 +23,9 @@ export default function WeekEditor( {
 	onChange,
 	compact = false,
 	onImport = null,
+	days = null,
 } ) {
+	const rows = days || WEEKDAYS.map( ( key ) => ( { key, label: '' } ) );
 	const copyDown = ( fromKey ) => {
 		const fromIndex = WEEKDAYS.indexOf( fromKey );
 		const source = week[ fromKey ];
@@ -40,11 +43,14 @@ export default function WeekEditor( {
 					<ImportDialog config={ config } onApply={ onImport } />
 				</div>
 			) }
-			{ WEEKDAYS.map( ( key ) => (
+			{ rows.map( ( { key, label } ) => (
 				<div className="rmd-oh-week__row" key={ key }>
 					<div className="rmd-oh-week__label">
 						<strong>{ config.weekdays[ key ]?.long || key }</strong>
-						{ key === 'mon' && (
+						{ label && (
+							<span className="rmd-oh-week__date">{ label }</span>
+						) }
+						{ ! days && key === 'mon' && (
 							<Button
 								className="rmd-oh-week__copy"
 								variant="link"

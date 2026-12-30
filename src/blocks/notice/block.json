@@ -14,6 +14,8 @@
 		"leadDays": { "type": "number", "default": 0 },
 		"template": { "type": "string", "default": "" },
 		"dismissible": { "type": "string", "default": "" },
+		"showDates": { "type": "boolean", "default": true },
+		"compact": { "type": "boolean", "default": false },
 		"isPreview": { "type": "boolean", "default": false }
 	},
 	"supports": {

@@ -4,6 +4,7 @@ import {
 	PanelBody,
 	RangeControl,
 	TextareaControl,
+	ToggleControl,
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 
@@ -49,6 +50,34 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( dismissible ) =>
 							setAttributes( { dismissible } )
 						}
+					/>
+					<ToggleControl
+						label={ __(
+							'Show the dates of the period',
+							'rmd-opening-hours'
+						) }
+						help={ __(
+							'Turn off when the name already contains the dates. Leaves the placeholders {start} and {end} empty.',
+							'rmd-opening-hours'
+						) }
+						checked={ attributes.showDates }
+						onChange={ ( showDates ) =>
+							setAttributes( { showDates } )
+						}
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __(
+							'Compact (one line)',
+							'rmd-opening-hours'
+						) }
+						help={ __(
+							'Otherwise the hours start on a new line.',
+							'rmd-opening-hours'
+						) }
+						checked={ attributes.compact }
+						onChange={ ( compact ) => setAttributes( { compact } ) }
+						__nextHasNoMarginBottom
 					/>
 					<TextareaControl
 						label={ __( 'Text template', 'rmd-opening-hours' ) }

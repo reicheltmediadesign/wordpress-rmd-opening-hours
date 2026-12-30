@@ -59,6 +59,11 @@ const APPOINTMENT_WORDS =
 const SKIP_WORDS =
 	/\b(feiertage?n?s?|(?:public\s+|bank\s+)?holidays?|ferien)\b/i;
 
+// Boilerplate Google adds below days with special hours.
+const DISCLAIMER_LINE =
+	/^\s*(?:(?:die\s+)?öffnungszeiten\s+(?:können|koennen)\s+(?:\S+\s+)?abweichen|(?:opening\s+|holiday\s+)?hours\s+(?:might|may)\s+differ)\s*\.?\s*$/i;
+const PARENTHESISED_LINE = /^\s*\([^()]*\)\s*$/;
+
 const escapeRegExp = ( s ) => s.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' );
 
 function buildTokenRegExp() {
@@ -330,11 +335,35 @@ export function parseOpeningHours( input ) {
 	const skipped = [];
 	let holidayDefault = null;
 
-	// Lines about public holidays ("Feiertage geschlossen") feed the holiday default rule
-	// as long as they do not also name weekdays.
+	const skip = ( line ) => {
+		const trimmed = line.trim();
+		if ( ! skipped.includes( trimmed ) ) {
+			skipped.push( trimmed );
+		}
+	};
+	const isDayOnly = ( line ) =>
+		line.trim() !== '' &&
+		cleanText( line.replace( TOKENS.regExp, ' ' ) ) === '';
+
 	const usable = text
 		.split( '\n' )
-		.filter( ( line ) => {
+		.filter( ( line, index, lines ) => {
+			// Google Maps puts the holiday name on its own line below the day
+			// ("Donnerstag" / "(Silvester)") and adds a disclaimer below the hours.
+			if ( DISCLAIMER_LINE.test( line ) ) {
+				skip( line );
+				return false;
+			}
+			if (
+				PARENTHESISED_LINE.test( line ) &&
+				index > 0 &&
+				isDayOnly( lines[ index - 1 ] )
+			) {
+				skip( line );
+				return false;
+			}
+			// Lines about public holidays ("Feiertage geschlossen") feed the holiday
+			// default rule as long as they do not also name weekdays.
 			TOKENS.regExp.lastIndex = 0;
 			if (
 				SKIP_WORDS.test( line ) &&
