@@ -242,6 +242,7 @@ final class HelpPage {
 				[ __( 'Group days with equal hours', 'rmd-opening-hours' ), __( 'Merges consecutive days with identical hours into one row, e.g. “Mon–Fri”. Days that differ (a holiday, a note) start a new row.', 'rmd-opening-hours' ) ],
 				[ __( 'Also group equal days that are not adjacent', 'rmd-opening-hours' ), __( 'Additionally merges days with identical hours that do not follow each other, e.g. “Mon, Wed” and “Tue, Thu”. The row appears at the position of its first day. Only available while grouping is on.', 'rmd-opening-hours' ) ],
 				[ __( 'Highlight today', 'rmd-opening-hours' ), __( 'Marks today’s row so it can be styled (bold background by default).', 'rmd-opening-hours' ) ],
+				[ __( 'Table with border lines', 'rmd-opening-hours' ), __( 'Only for the table layouts: draws clearly visible lines around every cell and around the table. Off by default; the table then only has faint lines between the rows.', 'rmd-opening-hours' ) ],
 				[ __( 'Show notes', 'rmd-opening-hours' ), __( 'Shows the notes of days, periods and holiday names below the hours.', 'rmd-opening-hours' ) ],
 			]
 		);
@@ -258,7 +259,7 @@ final class HelpPage {
 		self::table(
 			[ __( 'Block', 'rmd-opening-hours' ), __( 'Shows', 'rmd-opening-hours' ), __( 'Options', 'rmd-opening-hours' ) ],
 			[
-				[ __( 'Opening Hours', 'rmd-opening-hours' ), __( 'The hours of a set.', 'rmd-opening-hours' ), __( 'Set, set name as heading, layout, week shown, time format, day names, grouping (also of days that are not adjacent), highlight today, notes. “Set default” uses the set’s display settings. The general remark of the set is always shown below the hours.', 'rmd-opening-hours' ) ],
+				[ __( 'Opening Hours', 'rmd-opening-hours' ), __( 'The hours of a set.', 'rmd-opening-hours' ), __( 'Set, set name as heading, layout, week shown, time format, day names, grouping (also of days that are not adjacent), highlight today, table with border lines, notes. “Set default” uses the set’s display settings. The general remark of the set is always shown below the hours.', 'rmd-opening-hours' ) ],
 				[ __( 'Opening Hours Notice', 'rmd-opening-hours' ), __( 'Announcements for upcoming and running periods. Empty when nothing is due.', 'rmd-opening-hours' ), __( 'Set (or all sets), lead time, dismissible, show the dates of the period, compact (one line instead of the hours on a new line), own text template. Appearance via the block styles Plain, Box, Accent and Highlight.', 'rmd-opening-hours' ) ],
 				[ __( 'Open Now Status', 'rmd-opening-hours' ), __( '“Open now · closes at 18:00” or “Closed now · opens tomorrow at 09:00”, updated live in the visitor’s browser.', 'rmd-opening-hours' ), __( 'Set, show next opening/closing time.', 'rmd-opening-hours' ) ],
 			]
@@ -282,6 +283,7 @@ final class HelpPage {
 				[ '<code>group</code>', '<code>yes</code>, <code>no</code> – ' . __( 'merge consecutive days with equal hours', 'rmd-opening-hours' ), 'rmd_opening_hours' ],
 				[ '<code>group_equal</code>', '<code>yes</code>, <code>no</code> – ' . __( 'also merge equal days that are not adjacent (Mon, Wed)', 'rmd-opening-hours' ), 'rmd_opening_hours' ],
 				[ '<code>today</code>', '<code>yes</code>, <code>no</code> – ' . __( 'highlight today', 'rmd-opening-hours' ), 'rmd_opening_hours' ],
+				[ '<code>borders</code>', '<code>yes</code>, <code>no</code> – ' . __( 'table with border lines', 'rmd-opening-hours' ), 'rmd_opening_hours' ],
 				[ '<code>notes</code>', '<code>yes</code>, <code>no</code> – ' . __( 'show notes', 'rmd-opening-hours' ), 'rmd_opening_hours' ],
 				[ '<code>time_style</code>', '<code>24h</code>, <code>24h-short</code>, <code>12h</code>', 'rmd_opening_hours' ],
 				[ '<code>days</code>', '<code>short</code>, <code>long</code>, <code>auto</code> – ' . __( 'abbreviated or full day names', 'rmd-opening-hours' ), 'rmd_opening_hours' ],

@@ -5,7 +5,8 @@
  * selectors, e.g. `.rmd-oh { --rmd-oh-today-bg: #fff3cd; }`.
  *
  * Elements:
- *   .rmd-oh                      wrapper (.rmd-oh--table | --table-compact | --list | --compact | --paragraphs)
+ *   .rmd-oh                      wrapper (.rmd-oh--table | --table-compact | --list | --compact | --paragraphs;
+ *                                .rmd-oh--bordered for tables with border lines, color/width via --rmd-oh-table-border)
  *   .rmd-oh__title               optional set name
  *   .rmd-oh__row                 one row (.is-today, .is-closed, .is-exception, .is-holiday, .is-period)
  *   .rmd-oh__day / __hours / __slot / __closed / __note
@@ -27,6 +28,7 @@
 	--rmd-oh-row-padding: 0.35em 0.75em;
 	--rmd-oh-row-padding-compact: 0.1em 0.4em;
 	--rmd-oh-border: 1px solid rgba(0, 0, 0, 0.1);
+	--rmd-oh-table-border: 1px solid currentcolor;
 	--rmd-oh-today-bg: rgba(0, 0, 0, 0.05);
 	--rmd-oh-today-weight: 700;
 	--rmd-oh-closed-opacity: 0.7;
@@ -69,6 +71,14 @@
 .rmd-oh__table tr:last-child th,
 .rmd-oh__table tr:last-child td {
 	border-bottom: 0;
+}
+
+/* Option "Table with border lines": a line around every cell, including the outer edge */
+.rmd-oh--bordered .rmd-oh__table th,
+.rmd-oh--bordered .rmd-oh__table td,
+.rmd-oh--bordered .rmd-oh__table tr:last-child th,
+.rmd-oh--bordered .rmd-oh__table tr:last-child td {
+	border: var(--rmd-oh-table-border);
 }
 
 .rmd-oh__table .rmd-oh__day {

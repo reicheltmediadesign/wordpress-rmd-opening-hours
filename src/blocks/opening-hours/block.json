@@ -20,6 +20,7 @@
 		"dayNames": { "type": "string", "default": "" },
 		"weekMode": { "type": "string", "default": "" },
 		"showHolidays": { "type": "string", "default": "" },
+		"tableBorders": { "type": "string", "default": "" },
 		"showTitle": { "type": "boolean", "default": false },
 		"isPreview": { "type": "boolean", "default": false }
 	},

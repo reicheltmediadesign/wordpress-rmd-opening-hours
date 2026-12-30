@@ -72,6 +72,7 @@ Which hours apply on a given day: a **closed period** always wins, then a **publ
 | `group` | `yes`, `no` – merge consecutive days with equal hours (Mon–Fri) | opening hours |
 | `group_equal` | `yes`, `no` – also merge equal days that are not adjacent (Mon, Wed); needs grouping | opening hours |
 | `today` | `yes`, `no` – highlight today | opening hours |
+| `borders` | `yes`, `no` – table with clearly visible lines around every cell (table layouts) | opening hours |
 | `notes` | `yes`, `no` – show notes | opening hours |
 | `time_style` | `24h`, `24h-suffix`, `24h-short`, `12h` | opening hours |
 | `days` | `short` (Mon), `long` (Monday), `auto` (full only in the paragraphs layout) | opening hours |
@@ -100,6 +101,7 @@ All markup uses the `rmd-oh` prefix and a handful of CSS custom properties. Over
 .rmd-oh {
 	--rmd-oh-today-bg: #fff3cd;
 	--rmd-oh-border: 1px solid #ddd;
+	--rmd-oh-table-border: 1px solid #666; /* lines of the option "Table with border lines" */
 }
 .rmd-oh-notice {
 	--rmd-oh-notice-bg: #e8f4fd;

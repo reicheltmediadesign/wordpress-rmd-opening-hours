@@ -3,6 +3,12 @@
 All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **“Table with border lines”** for the table layouts: clearly visible lines around every cell and around the table. Off by default; available per set (Display tab), per block and as shortcode attribute `borders`. Line style via `--rmd-oh-table-border`.
+
 ## [0.1.14] – 2026-12-30
 
 ### Added

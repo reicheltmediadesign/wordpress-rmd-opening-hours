@@ -46,6 +46,7 @@ final class Shortcodes {
 				'days'        => '',
 				'week'        => '',
 				'holidays'    => '',
+				'borders'     => '',
 				'title'       => 'no',
 				'class'       => '',
 			],
@@ -70,6 +71,7 @@ final class Shortcodes {
 				'day_names'       => sanitize_key( $atts['days'] ),
 				'week_mode'       => sanitize_key( $atts['week'] ),
 				'show_holidays'   => $atts['holidays'],
+				'table_borders'   => $atts['borders'],
 				'show_title'      => Renderer::to_bool( $atts['title'] ),
 				'class'           => self::css_class( $atts['class'] ),
 			]

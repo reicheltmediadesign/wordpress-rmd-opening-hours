@@ -270,6 +270,8 @@ final class ValidatorTest extends TestCase {
 		self::assertFalse( $display['data']['group_equal'], 'Off unless enabled.' );
 		self::assertSame( 'and by appointment', $display['data']['remark'] );
 		self::assertTrue( $validator->normalize_display( [ 'group_equal' => 'yes' ] )['data']['group_equal'] );
+		self::assertFalse( $display['data']['table_borders'], 'Off unless enabled.' );
+		self::assertTrue( $validator->normalize_display( [ 'table_borders' => true ] )['data']['table_borders'] );
 		self::assertSame( '', $validator->normalize_display( [ 'remark' => [ 'x' ] ] )['data']['remark'] );
 
 		$schema = $validator->normalize_schema(

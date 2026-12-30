@@ -84,6 +84,7 @@ final class Blocks {
 				'day_names'       => (string) ( $attributes['dayNames'] ?? '' ),
 				'week_mode'       => (string) ( $attributes['weekMode'] ?? '' ),
 				'show_holidays'   => self::tri_state( $attributes['showHolidays'] ?? '' ),
+				'table_borders'   => self::tri_state( $attributes['tableBorders'] ?? '' ),
 				'show_title'      => ! empty( $attributes['showTitle'] ),
 			]
 		);

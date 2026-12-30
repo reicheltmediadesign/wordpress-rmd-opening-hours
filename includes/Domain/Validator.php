@@ -142,6 +142,7 @@ final class Validator {
 			'day_names'       => 'auto',
 			'week_mode'       => 'current',
 			'show_holidays'   => true,
+			'table_borders'   => false,
 			'remark'          => '',
 		];
 	}
@@ -498,6 +499,7 @@ final class Validator {
 			'day_names'       => $this->enum( (string) ( $raw['day_names'] ?? $defaults['day_names'] ), self::DAY_NAMES, $defaults['day_names'], $path . '.day_names', 'invalid_day_names' ),
 			'week_mode'       => $this->enum( (string) ( $raw['week_mode'] ?? $defaults['week_mode'] ), [ 'current', 'regular' ], $defaults['week_mode'], $path . '.week_mode', 'invalid_mode' ),
 			'show_holidays'   => $this->bool( $raw['show_holidays'] ?? $defaults['show_holidays'] ),
+			'table_borders'   => $this->bool( $raw['table_borders'] ?? $defaults['table_borders'] ),
 			'remark'          => $this->text( is_scalar( $raw['remark'] ?? null ) ? (string) $raw['remark'] : '', self::MAX_NOTE ),
 		];
 	}
