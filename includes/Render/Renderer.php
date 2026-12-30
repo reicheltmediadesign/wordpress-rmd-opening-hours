@@ -25,7 +25,7 @@ final class Renderer {
 	 * Display options accepted from blocks and shortcodes. Values of "" or
 	 * "default" fall back to the set's own display settings.
 	 */
-	public const OPTION_KEYS = [ 'layout', 'group_days', 'group_equal', 'highlight_today', 'show_notes', 'time_style', 'day_names', 'week_mode', 'show_holidays' ];
+	public const OPTION_KEYS = [ 'layout', 'group_days', 'group_equal', 'highlight_today', 'show_notes', 'time_style', 'day_names', 'week_mode', 'show_holidays', 'table_borders' ];
 
 	/**
 	 * @param array<string, mixed> $options Overrides, see OPTION_KEYS. Extra keys: class (string), show_title (bool).
@@ -52,6 +52,9 @@ final class Renderer {
 		$layout    = (string) $display['layout'];
 
 		$classes = [ 'rmd-oh', 'rmd-oh--' . $layout ];
+		if ( ! empty( $display['table_borders'] ) && in_array( $layout, [ 'table', 'table-compact' ], true ) ) {
+			$classes[] = 'rmd-oh--bordered';
+		}
 		if ( ! empty( $options['class'] ) ) {
 			$classes[] = (string) $options['class'];
 		}
@@ -94,7 +97,7 @@ final class Renderer {
 			if ( null === $value || '' === $value || 'default' === $value ) {
 				continue;
 			}
-			if ( in_array( $key, [ 'group_days', 'group_equal', 'highlight_today', 'show_notes', 'show_holidays' ], true ) ) {
+			if ( in_array( $key, [ 'group_days', 'group_equal', 'highlight_today', 'show_notes', 'show_holidays', 'table_borders' ], true ) ) {
 				$display[ $key ] = self::to_bool( $value );
 			} else {
 				$display[ $key ] = (string) $value;

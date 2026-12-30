@@ -138,6 +138,23 @@ export default function DisplayPanel( { config, data, value, onChange } ) {
 								}
 								__nextHasNoMarginBottom
 							/>
+							{ String( value.layout ).startsWith( 'table' ) && (
+								<ToggleControl
+									label={ __(
+										'Table with border lines',
+										'rmd-opening-hours'
+									) }
+									help={ __(
+										'Clearly visible lines around every cell and around the table.',
+										'rmd-opening-hours'
+									) }
+									checked={ !! value.table_borders }
+									onChange={ ( next ) =>
+										set( { table_borders: next } )
+									}
+									__nextHasNoMarginBottom
+								/>
+							) }
 							<ToggleControl
 								label={ __(
 									'Show notes',

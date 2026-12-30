@@ -1572,8 +1572,8 @@ msgid "The hours of a set."
 msgstr "Die Zeiten eines Sets."
 
 #: includes/Admin/HelpPage.php:259
-msgid "Set, set name as heading, layout, week shown, time format, day names, grouping (also of days that are not adjacent), highlight today, notes. “Set default” uses the set’s display settings. The general remark of the set is always shown below the hours."
-msgstr "Set, Set-Name als Überschrift, Layout, angezeigte Woche, Zeitformat, Wochentage, Gruppierung (auch nicht aufeinanderfolgender Tage), Heute hervorheben, Notizen. „Standard des Sets“ verwendet die Anzeigeeinstellungen des Sets. Die allgemeine Bemerkung des Sets wird immer unter den Zeiten angezeigt."
+msgid "Set, set name as heading, layout, week shown, time format, day names, grouping (also of days that are not adjacent), highlight today, table with border lines, notes. “Set default” uses the set’s display settings. The general remark of the set is always shown below the hours."
+msgstr "Set, Set-Name als Überschrift, Layout, angezeigte Woche, Zeitformat, Wochentage, Gruppierung (auch nicht aufeinanderfolgender Tage), Heute hervorheben, Tabelle mit Randlinien, Notizen. „Standard des Sets“ verwendet die Anzeigeeinstellungen des Sets. Die allgemeine Bemerkung des Sets wird immer unter den Zeiten angezeigt."
 
 #: includes/Admin/HelpPage.php:260
 msgid "Opening Hours Notice"
@@ -2036,3 +2036,19 @@ msgstr "Ausschalten, wenn der Name den Zeitraum bereits enthält. Die Platzhalte
 #: build/blocks/notice/index.js:1
 msgid "Otherwise the hours start on a new line."
 msgstr "Sonst beginnen die Zeiten in einer neuen Zeile."
+
+#: build/admin/set-editor.js:4
+msgid "Table with border lines"
+msgstr "Tabelle mit Randlinien"
+
+#: build/admin/set-editor.js:4
+msgid "Clearly visible lines around every cell and around the table."
+msgstr "Deutlich sichtbare Linien um jede Zelle und um die Tabelle."
+
+#: includes/Admin/HelpPage.php
+msgid "Only for the table layouts: draws clearly visible lines around every cell and around the table. Off by default; the table then only has faint lines between the rows."
+msgstr "Nur für die Tabellen-Layouts: zeichnet deutlich sichtbare Linien um jede Zelle und um die Tabelle. Standardmäßig aus; die Tabelle hat dann nur feine Linien zwischen den Zeilen."
+
+#: includes/Admin/HelpPage.php
+msgid "table with border lines"
+msgstr "Tabelle mit Randlinien"

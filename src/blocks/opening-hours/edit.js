@@ -162,6 +162,16 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<TriStateControl
+						label={ __(
+							'Table with border lines',
+							'rmd-opening-hours'
+						) }
+						value={ attributes.tableBorders }
+						onChange={ ( tableBorders ) =>
+							setAttributes( { tableBorders } )
+						}
+					/>
+					<TriStateControl
 						label={ __( 'Show notes', 'rmd-opening-hours' ) }
 						value={ attributes.showNotes }
 						onChange={ ( showNotes ) =>
