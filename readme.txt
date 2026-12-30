@@ -4,7 +4,7 @@ Tags: opening hours, business hours, holidays, block, shortcode
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.13
+Stable tag: 0.1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,14 @@ RMD Opening Hours lets site owners maintain their own opening hours without touc
 Yes. Upcoming notices are embedded (hidden) in the page with their exact display window and revealed by a small script at the right time. Known page caches are also purged when hours are saved and once a day.
 
 == Changelog ==
+
+= 0.1.14 =
+* New: notice options "Show the dates of the period" and "Compact (one line)" for the notice block and shortcode (`dates`, `compact`).
+* New: a period of up to seven days with different weekly hours shows only its days in the set editor, each with its date.
+* Changed: the hours in a notice start on a new line; turn on "Compact (one line)" for the previous single-line notice.
+* Changed: the button in the text import is called "Apply as regular hours".
+* Fixed: the text import ignores holiday names and the disclaimer in hours copied from Google Maps.
+* Fixed: the hours table no longer shows a line at the top and left only in themes that frame tables (e.g. Twenty Fifteen).
 
 = 0.1.13 =
 * Changed: past periods are listed in a collapsed box below the list in the set editor instead of behind a link.
