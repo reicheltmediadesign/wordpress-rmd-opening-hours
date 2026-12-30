@@ -40,6 +40,7 @@
 	--rmd-oh-notice-border: 1px solid #f0d78c;
 	--rmd-oh-notice-radius: 4px;
 	--rmd-oh-notice-padding: 0.75em 2.5em 0.75em 1em;
+	--rmd-oh-notice-spacing: 1.5em;
 	--rmd-oh-notice-accent: #f0a322;
 	--rmd-oh-notice-accent-width: 4px;
 	--rmd-oh-notice-accent-bg: #fffaeb;
@@ -189,6 +190,11 @@
 .rmd-oh-notices:empty,
 .rmd-oh-notices:not(.has-visible):not(:has(.rmd-oh-notice:not([hidden]))) {
 	display: none;
+}
+
+/* Classic themes space blocks with bottom margins only; without one the next paragraph sticks to the notice. */
+.rmd-oh-notices {
+	margin-bottom: var(--rmd-oh-notice-spacing);
 }
 
 .rmd-oh-notice {

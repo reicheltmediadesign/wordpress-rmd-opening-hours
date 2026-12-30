@@ -3,7 +3,7 @@
 All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.14] – 2026-12-30
 
 ### Added
 
@@ -18,6 +18,7 @@ All notable changes to this plugin are documented here. The format follows
 ### Fixed
 
 - **Text import of hours copied from Google Maps**: the holiday name below a day (“(Silvester)”) and the line “Die Öffnungszeiten können abweichen.” are ignored instead of ending up as a note.
+- **Space below the notice**: in classic themes the following paragraph stuck directly to the notice. The container now has a bottom margin (`--rmd-oh-notice-spacing`, default `1.5em`).
 - **Table borders in themes that frame tables**: themes such as Twenty Fifteen drew a line above and left of the hours table only.
 
 ## [0.1.13] – 2026-12-14
